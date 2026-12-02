@@ -1,4 +1,3 @@
-```java
 package com.robopet.app;
 
 import android.Manifest;
@@ -713,4 +712,3 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
     }
 }
-```
