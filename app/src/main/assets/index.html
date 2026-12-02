@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -122,7 +123,7 @@
         ✅ 할일·디데이
       </button>
       <button id="tabLive" class="py-2 rounded-xl text-[10px] font-bold text-slate-400 hover:text-slate-200 transition relative">
-        📍 찾기·날씨
+        🧭 내비·찾기
       </button>
     </nav>
 
@@ -182,6 +183,50 @@
         <input type="checkbox" id="chkAutoConnect" checked class="w-4 h-4 accent-sky-500 cursor-pointer" />
       </div>
 
+      <!-- 🎧 블루투스 기기 연결 시 키링 화면 자동 전환 -->
+      <div class="rounded-2xl bg-slate-950/80 border border-sky-500/35 p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-sky-300">🎧 블루투스 연결 시 자동 화면 전환</div>
+            <div id="btAutoStatusTxt" class="text-[10px] text-slate-400">이어폰·차량 연결을 감지해 키링 화면을 자동 변경</div>
+          </div>
+          <input type="checkbox" id="chkBtAutoOn" checked class="w-4 h-4 accent-sky-500 cursor-pointer shrink-0" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="space-y-1">
+            <label class="text-[10px] text-slate-400 font-semibold">🎧 이어폰/버즈 연결 시</label>
+            <select id="selBtAudioMode" class="w-full px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="7">🎵 유튜브뮤직</option>
+              <option value="1">🤖 로봇 펫</option>
+              <option value="2">🐱 도트·창가냥</option>
+              <option value="3">🕰️ 시계·타이머</option>
+              <option value="18">🐠 아쿠아리움</option>
+              <option value="19">🧭 나침반내비</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[10px] text-slate-400 font-semibold">🚗 차량 블루투스 연결 시</label>
+            <select id="selBtCarMode" class="w-full px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="19">🧭 나침반내비</option>
+              <option value="3">🕰️ 시계·타이머</option>
+              <option value="7">🎵 유튜브뮤직</option>
+              <option value="14">🌤️ 날씨/온도</option>
+              <option value="15">🚌 버스알림</option>
+              <option value="1">🤖 로봇 펫</option>
+            </select>
+          </div>
+        </div>
+        <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+          <input type="checkbox" id="chkBtDiscPet" class="accent-sky-500" />
+          <span>블루투스 연결 해제 시 로봇 펫 화면으로 자동 복귀</span>
+        </label>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btnSaveBtAuto" class="py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold active:scale-95">💾 설정 저장</button>
+          <button id="btnTestBtAudio" class="py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-sky-200 active:scale-95">🎧 이어폰 테스트</button>
+          <button id="btnTestBtCar" class="py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-emerald-200 active:scale-95">🚗 차량 테스트</button>
+        </div>
+      </div>
+
       <!-- 로봇 눈 & 테마 색상 -->
       <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-3 space-y-2.5">
         <div class="text-xs font-bold text-slate-200">🎨 로봇 눈 & 게임 테마 색상</div>
@@ -213,7 +258,7 @@
 
       <!-- 키링 화면 원격 전환 -->
       <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-3 space-y-2.5">
-        <div class="text-xs font-bold text-slate-200">📱 키링 화면 원격 전환 (18개 앱)</div>
+        <div class="text-xs font-bold text-slate-200">📱 키링 화면 원격 전환 (20개 앱)</div>
         <div class="grid grid-cols-3 gap-1.5">
           <button onclick="sendKeychainApp(0)" class="py-2 px-1 rounded-xl bg-slate-800 text-[11px] font-bold text-slate-200 active:scale-95">🏠 앱 서랍</button>
           <button onclick="sendKeychainApp(1)" class="py-2 px-1 rounded-xl bg-sky-500/20 border border-sky-500/40 text-[11px] font-bold text-sky-200 active:scale-95">🤖 로봇 펫</button>
@@ -229,7 +274,10 @@
           <button onclick="sendKeychainApp(13)" class="py-2 px-1 rounded-xl bg-yellow-500/20 border border-yellow-500/40 text-[11px] font-bold text-yellow-200 active:scale-95">🔦 후레쉬</button>
           <button onclick="sendKeychainApp(14)" class="py-2 px-1 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-[11px] font-bold text-cyan-200 active:scale-95">🌤️ 날씨/온도</button>
           <button onclick="sendKeychainApp(15)" class="py-2 px-1 rounded-xl bg-lime-500/20 border border-lime-500/40 text-[11px] font-bold text-lime-200 active:scale-95">🚌 버스알림</button>
+          <button onclick="sendKeychainApp(16)" class="py-2 px-1 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/40 text-[11px] font-bold text-fuchsia-200 active:scale-95">📡 기기찾기</button>
           <button onclick="sendKeychainApp(17)" class="py-2 px-1 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-bold text-emerald-200 active:scale-95">✅ 할일체크</button>
+          <button onclick="sendKeychainApp(18)" class="py-2 px-1 rounded-xl bg-cyan-600/25 border border-cyan-400/50 text-[11px] font-bold text-cyan-200 active:scale-95">🐠 아쿠아리움</button>
+          <button onclick="sendKeychainApp(19)" class="py-2 px-1 rounded-xl bg-green-600/25 border border-green-400/50 text-[11px] font-bold text-green-200 active:scale-95">🧭 나침반내비</button>
         </div>
       </div>
 
@@ -347,64 +395,64 @@
       </button>
     </section>
 
-    <!-- TAB 3: ✅ 오늘의 할 일 · 🕰️ 시계·디데이 · 만보기 -->
-    <section id="panelSync" class="hidden space-y-4">
-
-      <!-- ✅ 오늘의 할 일 체크리스트 -->
-      <div class="rounded-3xl bg-slate-900/85 border border-emerald-500/35 p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-extrabold text-emerald-300">✅ 오늘의 할 일 (키링 체크리스트)</h2>
-            <p class="text-[10px] text-slate-400">최대 4개까지 키링 화면에서 직접 터치해 완료 체크!</p>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <input id="todoIn0" type="text" maxlength="20" placeholder="할 일 1 (예: 마트에서 우유 사기)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-          <input id="todoIn1" type="text" maxlength="20" placeholder="할 일 2 (예: 7시 운동 가기)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-          <input id="todoIn2" type="text" maxlength="20" placeholder="할 일 3 (선택)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-          <input id="todoIn3" type="text" maxlength="20" placeholder="할 일 4 (선택)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        </div>
-        <button id="btnSendTodos" class="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg active:scale-95">
-          📤 키링으로 오늘의 할 일 전송하기
-        </button>
-      </div>
-
-      <!-- 🕰️ 디데이 & 만보기 동기화 -->
-      <div class="rounded-3xl bg-slate-900/85 border border-slate-800 p-4 shadow-xl space-y-4">
-        <div class="rounded-2xl bg-gradient-to-br from-pink-500/15 to-indigo-500/15 border border-pink-500/30 p-3.5 text-center space-y-1">
-          <div class="text-[11px] text-pink-200 font-semibold" id="previewDdayLabel">💖 우리 함께한 날</div>
-          <div class="text-3xl font-extrabold tracking-tight text-white" id="previewDdayCount">D+1</div>
-          <div class="text-xs font-mono text-slate-300" id="previewClockNow">--:--:--</div>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">💖 디데이 기준 날짜</label>
-            <input id="ddayDateInput" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">✏️ 디데이 문구</label>
-            <input id="ddayLabelInput" type="text" maxlength="16" placeholder="예: 우리 함께한 날" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">👟 만보기 하루 목표 걸음수</label>
-            <input id="stepGoalInput" type="number" min="500" max="50000" step="500" value="8000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5 pt-1">
-          <button id="btnSyncClockDday" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow-lg active:scale-95">
-            🕰️ 내 키링에 현재시간 + 디데이 + 만보기 동기화
-          </button>
-          <button id="btnSendDdayToPartner" class="w-full py-2.5 rounded-2xl bg-pink-600/90 hover:bg-pink-500 text-white text-xs font-bold active:scale-95">
-            💌 연인 키링에도 똑같은 디데이 보내주기
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: 📍 내 키링 찾기 · 🌤️ 날씨 · 🚌 버스 -->
+    <!-- TAB 4: 🧭 나침반 길찾기 · 📍 내 키링 찾기 · 🌤️ 날씨 · 🚌 버스 -->
     <section id="panelLive" class="hidden space-y-4">
+
+      <!-- 🧭 네이버지도 스타일 나침반 경로 탐색 & 대중교통 내비 -->
+      <div class="rounded-3xl bg-slate-900/85 border border-emerald-500/45 p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-emerald-300">🧭 나침반 길찾기 & 대중교통 내비</h2>
+            <p class="text-[10px] text-slate-400">현재 GPS + 실시간 방위각 화살표 + 대중교통 경로를 키링에 전송</p>
+          </div>
+          <span id="navHeadingBadge" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-300 shrink-0">북 0°</span>
+        </div>
+
+        <!-- 미니 나침반 미리보기 & 현재 위치 -->
+        <div class="flex items-center gap-3 rounded-2xl bg-slate-950/80 border border-slate-800 p-3">
+          <div class="w-12 h-12 rounded-full bg-slate-900 border-2 border-emerald-500/60 flex items-center justify-center shrink-0 relative">
+            <span class="absolute top-0.5 text-[8px] font-bold text-rose-400">N</span>
+            <div id="navArrowPreview" class="text-xl text-emerald-400 transition-transform duration-150" style="transform: rotate(0deg);">➤</div>
+          </div>
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="flex items-center justify-between gap-1">
+              <span id="navCurLocText" class="text-[11px] font-bold text-sky-300 truncate">📍 현재 위치 탐색 대기 중</span>
+              <span id="navDistBadge" class="text-[11px] font-mono font-extrabold text-amber-300 shrink-0">--</span>
+            </div>
+            <div id="navStepPreview" class="text-xs font-bold text-white truncate">목적지를 검색하면 방향 화살표가 안내합니다</div>
+            <div id="navDirLabel" class="text-[10px] text-slate-400 truncate">대중교통 정보 미입력</div>
+          </div>
+        </div>
+
+        <!-- 목적지 검색 -->
+        <div class="flex gap-1.5">
+          <input id="navDestInput" type="text" placeholder="목적지 검색 (예: 강남역, 홍대입구, 집)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          <button id="btnNavSearch" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 active:scale-95">
+            🔍 경로탐색
+          </button>
+        </div>
+
+        <!-- 대중교통(지하철/버스) 경로 메모 반영 -->
+        <div class="flex gap-1.5">
+          <input id="navTransitInput" type="text" maxlength="28" placeholder="대중교통 경로 (예: 2호선 강남→홍대 · 32분)" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+          <button id="btnNavSendTransit" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 active:scale-95">
+            🚇 반영
+          </button>
+        </div>
+
+        <!-- 컨트롤 버튼 3개 -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btnNavToggleCompass" class="py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/50 text-[11px] font-extrabold text-emerald-200 active:scale-95">
+            🧭 나침반 ON
+          </button>
+          <button id="btnNavOpenNaver" class="py-2 rounded-xl bg-green-500/20 border border-green-400/50 text-[11px] font-bold text-green-200 active:scale-95">
+            🗺️ 네이버길찾기
+          </button>
+          <button id="btnNavClear" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 active:scale-95">
+            ⏹️ 안내종료
+          </button>
+        </div>
+      </div>
 
       <div class="rounded-3xl bg-slate-900/85 border border-rose-500/40 p-4 shadow-xl space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -631,841 +679,59 @@
     let lastKnownLoc = null;
     try { lastKnownLoc = JSON.parse(localStorage.getItem('rp_last_loc') || 'null'); } catch (_) {}
 
+    // 🧭 나침반 내비게이션 & 대중교통 상태
+    let navCompassOn = false;
+    let navHeading = 0;
+    let navTarget = null; // { name, lat, lng }
+    let navCurAddr = localStorage.getItem('rp_nav_cur') || '현재 위치 확인 중';
+    let navStepText = '목적지를 검색해 주세요';
+    let navTransitText = localStorage.getItem('rp_nav_transit') || '대중교통 정보 입력 대기';
+    let navLastPushMs = 0;
+    let navLastRevGeoPos = null;
+    let navRouteLine = null;
+    let navDestMarker = null;
+
     const sendCanvas = document.getElementById('sendCanvas'), sendCtx = sendCanvas.getContext('2d');
-    const recvCanvas = document.getElementById('recvCanvas'), recvCtx = recvCanvas.getContext('2d');
-    let curColor = '22E8FF', penRadius = 4, isDrawing = false, lastX = 0, lastY = 0;
-
-    function clearCanvasCtx(ctx) { ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, 240, 280); }
-    clearCanvasCtx(sendCtx); clearCanvasCtx(recvCtx);
-
-    // 초기 폼 값 복원
-    document.getElementById('ddayDateInput').value = cfg.dday;
-    document.getElementById('ddayLabelInput').value = cfg.dlabel;
-    document.getElementById('stepGoalInput').value = cfg.goal;
-    document.getElementById('weatherCityInput').value = cfg.city;
-    document.getElementById('busStopInput').value = cfg.busStop;
-    document.getElementById('bus1Num').value = cfg.bus1Num;
-    document.getElementById('bus1Min').value = cfg.bus1Min;
-    document.getElementById('bus1Stops').value = cfg.bus1Stops;
-    document.getElementById('bus2Num').value = cfg.bus2Num;
-    document.getElementById('bus2Min').value = cfg.bus2Min;
-    document.getElementById('bus2Stops').value = cfg.bus2Stops;
-    document.getElementById('ownerContactInput').value = cfg.owner;
-    document.getElementById('chkAntiLoss').checked = cfg.antiLoss;
-    document.getElementById('privateLocKeyInput').value = cfg.privateKey;
-    document.getElementById('vipKeywordsInput').value = cfg.vipKeywords;
-    document.getElementById('vipAppKakao').checked = cfg.vipApps.includes('kakao');
+// ... existing code ... -->
     document.getElementById('vipAppInsta').checked = cfg.vipApps.includes('insta');
     document.getElementById('vipAppCall').checked = cfg.vipApps.includes('call');
     document.getElementById('vipAppMsg').checked = cfg.vipApps.includes('msg');
+    document.getElementById('navTransitInput').value = localStorage.getItem('rp_nav_transit') || '';
+    document.getElementById('navDirLabel').textContent = navTransitText;
 
     // 저장된 할 일 복원
-    try {
-      const savedTodos = JSON.parse(localStorage.getItem('rp_todos') || '[]');
-      for (let i = 0; i < 4; i++) document.getElementById('todoIn' + i).value = savedTodos[i] || '';
-    } catch (_) {}
-
-    function updateDdayPreview() {
-      const dateStr = document.getElementById('ddayDateInput').value || '2026-01-01';
-      const label = document.getElementById('ddayLabelInput').value.trim() || '우리 함께한 날';
-      document.getElementById('previewDdayLabel').textContent = '💖 ' + label;
-      const now = new Date();
-      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const diff = Math.round((todayMid - new Date(y, m - 1, d)) / 86400000);
-      document.getElementById('previewDdayCount').textContent = diff >= 0 ? `D+${diff + 1}` : `D-${-diff}`;
-      document.getElementById('previewClockNow').textContent = now.toLocaleTimeString('ko-KR', { hour12: false });
-    }
-    updateDdayPreview(); setInterval(updateDdayPreview, 1000);
-    document.getElementById('ddayDateInput').addEventListener('input', updateDdayPreview);
-    document.getElementById('ddayLabelInput').addEventListener('input', updateDdayPreview);
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('opacity-0');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2600);
-    }
-
-    function addLog(msg) {
-      const box = document.getElementById('logBox');
-      const now = new Date().toLocaleTimeString('ko-KR', { hour12: false });
-      const line = document.createElement('div'); line.textContent = `[${now}] ${msg}`;
-      box.prepend(line); while (box.children.length > 40) box.removeChild(box.lastChild);
-    }
-
-    // ---------------------------------------------------------
-    // 🔔 VIP 알림 권한 & 필터 설정
-    // ---------------------------------------------------------
-    function refreshNotifPermBadge() {
-      if (!isNativeApp) return;
-      try {
-        const ok = window.AndroidBridge.isNotifAccessEnabled();
-        const st = document.getElementById('notifPermStatus');
-        const btn = document.getElementById('btnGrantNotif');
-        if (ok) {
-          st.textContent = '✅ VIP 알림 권한 허용됨! (카톡·인스타·전화 실시간 전송 중)';
-          st.className = 'text-[10px] text-emerald-300 font-semibold';
-          btn.textContent = '설정 열기';
-        } else {
-          st.textContent = '⚠️ [권한 켜기]를 눌러 "RoboPet VIP 알림" 스위치를 켜주세요.';
-          st.className = 'text-[10px] text-amber-300 font-semibold';
-          btn.textContent = '권한 켜기';
-        }
-      } catch (_) {}
-    }
-
-    document.getElementById('btnGrantNotif').addEventListener('click', () => {
-      if (isNativeApp) window.AndroidBridge.openNotifAccessSettings();
-      else showToast('안드로이드 APK 어플에서 설정 가능합니다!');
-    });
-
-    document.getElementById('btnSaveVip').addEventListener('click', () => {
-      const apps = [];
-      if (document.getElementById('vipAppKakao').checked) apps.push('kakao');
-      if (document.getElementById('vipAppInsta').checked) apps.push('insta');
-      if (document.getElementById('vipAppCall').checked) apps.push('call');
-      if (document.getElementById('vipAppMsg').checked) apps.push('msg');
-      const appsCsv = apps.join(',');
-      const kwCsv = document.getElementById('vipKeywordsInput').value.trim();
-      localStorage.setItem('rp_vip_apps', appsCsv);
-      localStorage.setItem('rp_vip_kw', kwCsv);
-      if (isNativeApp) window.AndroidBridge.saveVipSettings(true, appsCsv, kwCsv);
-      showToast('🔔 VIP 알림 필터가 저장되었습니다!');
-    });
-
-    document.getElementById('btnTestVipNotif').addEventListener('click', () => {
-      if (isNativeApp) {
-        window.AndroidBridge.sendTestNotif('카톡', '내 사랑', '오늘 저녁 뭐 먹을까? 💕');
-        showToast('🧪 키링으로 테스트 알림을 보냈어요!');
-      } else {
-        enqueueBlePacket('N:카톡|내 사랑|오늘 저녁 뭐 먹을까? 💕');
-        showToast('🧪 BLE 테스트 알림 전송!');
-      }
-    });
-
-    // ---------------------------------------------------------
-    // 🎛️ 키링 본체 원격 제어 & 백업/복원
-    // ---------------------------------------------------------
-    function sendKeychainColor(idx) {
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket(`M:COL,${idx}`);
-      showToast('🎨 키링 눈 색상 변경 완료!');
-    }
-    function sendKeychainSound(on) {
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket(`M:SND,${on}`);
-      showToast(on ? '🔊 키링 부저 소리를 켰어요!' : '🔇 키링 무음 모드로 설정했어요!');
-    }
-    function sendKeychainApp(modeIdx) {
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket(`M:APP,${modeIdx}`);
-      showToast('📱 키링 화면 전환 전송!');
-    }
-
-    let brightThrottle = null;
-    document.getElementById('keychainBrightSlider').addEventListener('input', (e) => {
-      const val = parseInt(e.target.value, 10);
-      document.getElementById('keychainBrightVal').textContent = Math.round((val / 255) * 100) + '%';
-      if (!bleConnected) return;
-      clearTimeout(brightThrottle);
-      brightThrottle = setTimeout(() => enqueueBlePacket(`M:BRT,${val}`), 90);
-    });
-
-    document.getElementById('chkAutoConnect').addEventListener('change', (e) => {
-      if (isNativeApp) window.AndroidBridge.setAutoConnect(e.target.checked);
-      showToast(e.target.checked ? '🔄 자동 재연결 활성화됨' : '자동 재연결 꺼짐');
-    });
-
-    // ☁️ 원클릭 백업 & 복원
-    function updateBackupBadge() {
-      const raw = localStorage.getItem('rp_full_backup');
-      if (!raw) return;
-      try {
-        const b = JSON.parse(raw);
-        document.getElementById('backupTimeBadge').textContent = b.savedAt || '백업됨';
-      } catch (_) {}
-    }
-    updateBackupBadge();
-
-    document.getElementById('btnBackupNow').addEventListener('click', () => {
-      const backupObj = {
-        savedAt: new Date().toLocaleDateString('ko-KR') + ' 백업',
-        dday: document.getElementById('ddayDateInput').value,
-        dlabel: document.getElementById('ddayLabelInput').value,
-        goal: document.getElementById('stepGoalInput').value,
-        owner: document.getElementById('ownerContactInput').value,
-        city: document.getElementById('weatherCityInput').value,
-        todos: [0,1,2,3].map(i => document.getElementById('todoIn' + i).value),
-        drawingLog: receivedReplayLog
-      };
-      localStorage.setItem('rp_full_backup', JSON.stringify(backupObj));
-      updateBackupBadge();
-      showToast('💾 현재 설정이 어플에 안전하게 백업되었어요!');
-    });
-
-    document.getElementById('btnRestoreNow').addEventListener('click', () => {
-      const raw = localStorage.getItem('rp_full_backup');
-      if (!raw) { showToast('저장된 백업이 없습니다!'); return; }
-      if (!bleConnected) { showToast('먼저 새 키링을 BLE로 연결해 주세요!'); return; }
-      try {
-        const b = JSON.parse(raw);
-        enqueueBlePacket(buildNowTimeCmd());
-        if (b.dday) {
-          const [y, m, d] = b.dday.split('-').map(Number);
-          enqueueBlePacket(`Y:${y},${m},${d},${b.dlabel || '우리 함께한 날'}`);
-        }
-        if (b.goal) enqueueBlePacket(`G:${b.goal}`);
-        if (b.owner) enqueueBlePacket(`L:${b.owner}`);
-        if (Array.isArray(b.todos)) {
-          const clean = b.todos.map(x => (x || '').trim()).filter(Boolean);
-          if (clean.length > 0) enqueueBlePacket(`O:${clean.join('|')}`);
-        }
-        showToast('♻️ 백업된 설정을 키링으로 복원 전송했습니다!');
-      } catch (_) { showToast('백업 복원 오류'); }
-    });
-
-    // ✅ 오늘의 할 일 전송
-    function sendTodosToKeychain() {
-      const arr = [];
-      for (let i = 0; i < 4; i++) {
-        const v = document.getElementById('todoIn' + i).value.trim().replace(/[|]/g, ' ');
-        arr.push(v);
-      }
-      localStorage.setItem('rp_todos', JSON.stringify(arr));
-      const nonEmpty = arr.filter(Boolean);
-      if (!bleConnected) { showToast('저장됨! 키링 연결 후 다시 누르면 전송돼요.'); return; }
-      enqueueBlePacket(`O:${nonEmpty.join('|')}`);
-      showToast('✅ 키링으로 오늘의 할 일 전송 완료!');
-    }
-    document.getElementById('btnSendTodos').addEventListener('click', sendTodosToKeychain);
-
-    // 📖 커플 타임라인 한 줄 일기
-    function renderDiaryList() {
-      const box = document.getElementById('diaryListBox');
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem('rp_diary_list') || '[]'); } catch (_) {}
-      if (list.length === 0) {
-        box.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-2">아직 저장된 일기가 없어요. 그림을 그리고 기록해 보세요!</div>';
-        return;
-      }
-      box.innerHTML = list.map((item, idx) => `
-        <div class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-2">
-          <img src="${item.img}" class="w-11 h-13 rounded-lg border border-slate-700 bg-black object-cover shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="text-[10px] text-pink-300 font-semibold">${item.date}</div>
-            <div class="text-xs text-slate-200 truncate">${item.text}</div>
-          </div>
-          <button onclick="deleteDiaryItem(${idx})" class="text-xs text-slate-500 hover:text-rose-400 px-1.5">✕</button>
-        </div>
-      `).join('');
-    }
-    renderDiaryList();
-
-    window.deleteDiaryItem = function(idx) {
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem('rp_diary_list') || '[]'); } catch (_) {}
-      list.splice(idx, 1);
-      localStorage.setItem('rp_diary_list', JSON.stringify(list));
-      renderDiaryList();
-    };
-
-    document.getElementById('btnSaveDiaryArt').addEventListener('click', () => {
-      const txt = document.getElementById('diaryMemoInput').value.trim() || '오늘의 커플 스케치 💕';
-      const thumb = sendCanvas.toDataURL('image/png');
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem('rp_diary_list') || '[]'); } catch (_) {}
-      list.unshift({
-        date: new Date().toLocaleDateString('ko-KR'),
-        text: txt,
-        img: thumb
-      });
-      if (list.length > 30) list.pop();
-      localStorage.setItem('rp_diary_list', JSON.stringify(list));
-      document.getElementById('diaryMemoInput').value = '';
-      renderDiaryList();
-      showToast('📖 커플 타임라인 일기에 저장되었어요!');
-    });
-
-    function playChime() {
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        const ctx = new AC();
-        [880, 1174, 1318].forEach((freq, i) => {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.16);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.08); osc.stop(ctx.currentTime + i * 0.08 + 0.18);
-        });
-      } catch (_) {}
-    }
-
-    function triggerPhoneFinderAlarm(reasonTitle, subText) {
-      document.getElementById('phoneAlarmTitle').textContent = reasonTitle || '키링이 휴대폰을 찾고 있어요!';
-      document.getElementById('phoneAlarmSub').textContent = subText || '최대 알람음과 진동이 울리는 중입니다.';
-      document.getElementById('phoneAlarmModal').classList.remove('hidden');
-      if (isNativeApp) { window.AndroidBridge.triggerAlarm(); return; }
-      stopPhoneAlarmAudio();
-      const playBurst = () => {
-        try {
-          if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!alarmAudioCtx) alarmAudioCtx = new AC();
-          if (alarmAudioCtx.state === 'suspended') alarmAudioCtx.resume();
-          [1200, 1800, 1200].forEach((f, idx) => {
-            const osc = alarmAudioCtx.createOscillator(), g = alarmAudioCtx.createGain();
-            osc.type = 'square'; osc.frequency.setValueAtTime(f, alarmAudioCtx.currentTime + idx * 0.18);
-            g.gain.setValueAtTime(0.22, alarmAudioCtx.currentTime + idx * 0.18);
-            g.gain.exponentialRampToValueAtTime(0.001, alarmAudioCtx.currentTime + idx * 0.18 + 0.16);
-            osc.connect(g); g.connect(alarmAudioCtx.destination);
-            osc.start(alarmAudioCtx.currentTime + idx * 0.18); osc.stop(alarmAudioCtx.currentTime + idx * 0.18 + 0.17);
-          });
-        } catch (_) {}
-      };
-      playBurst(); alarmLoopTimer = setInterval(playBurst, 900);
-    }
-
-    function stopPhoneAlarmAudio() {
-      if (isNativeApp) { try { window.AndroidBridge.stopAlarm(); } catch (_) {} }
-      clearInterval(alarmLoopTimer); alarmLoopTimer = null;
-      if (navigator.vibrate) navigator.vibrate(0);
-    }
-    document.getElementById('btnStopPhoneAlarm').addEventListener('click', () => {
-      stopPhoneAlarmAudio(); document.getElementById('phoneAlarmModal').classList.add('hidden');
-    });
-
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-    }
-
-    function initLiveMap() {
-      if (leafletMap || typeof L === 'undefined') return;
-      const initLat = lastKnownLoc ? lastKnownLoc.lat : 37.5665;
-      const initLng = lastKnownLoc ? lastKnownLoc.lng : 126.9780;
-      leafletMap = L.map('liveMap', { zoomControl: false }).setView([initLat, initLng], 16);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(leafletMap);
-      if (lastKnownLoc) updateMapMarker(lastKnownLoc);
-    }
-
-    function updateMapMarker(loc) {
-      lastKnownLoc = loc;
-      localStorage.setItem('rp_last_loc', JSON.stringify(loc));
-      const isLost = loc.status === 'LOST';
-      document.getElementById('lastLocTime').textContent = loc.timeStr || '';
-      document.getElementById('lastLocCoord').textContent = `위도 ${loc.lat.toFixed(5)}, 경도 ${loc.lng.toFixed(5)} (${loc.reason || ''})`;
-      document.getElementById('trackerStateTxt').textContent = isLost ? '🚨 분실/끊김' : (loc.status === 'LIVE' ? '🟢 실시간 연결' : '📍 위치 기록');
-      document.getElementById('trackerStateTxt').className = isLost ? 'text-xs font-extrabold text-rose-400 mt-0.5' : 'text-xs font-extrabold text-emerald-300 mt-0.5';
-      if (loc.bat != null) {
-        document.getElementById('trackerBatTxt').textContent = `${loc.bat}%`;
-        document.getElementById('ctrlBatBadge').textContent = `키링 ${loc.bat}%`;
-      }
-      const badge = document.getElementById('mapOverlayBadge');
-      badge.textContent = isLost ? '🚨 마지막 분실 위치' : `🟢 실시간 (${loc.timeStr || ''})`;
-      badge.className = isLost
-        ? 'absolute top-2 right-2 z-[400] px-2.5 py-1 rounded-full bg-rose-600/90 border border-rose-300 text-[10px] font-bold text-white'
-        : 'absolute top-2 right-2 z-[400] px-2.5 py-1 rounded-full bg-emerald-600/90 border border-emerald-300 text-[10px] font-bold text-white';
-
-      updateDistanceReadout();
-      if (!leafletMap || typeof L === 'undefined') return;
-      const color = isLost ? '#f43f5e' : '#38bdf8';
-      const iconHtml = `<div style="width:28px;height:28px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 0 14px ${color};display:flex;align-items:center;justify-content:center;font-size:14px;">${isLost ? '🚨' : '🐱'}</div>`;
-      const customIcon = L.divIcon({ html: iconHtml, className: '', iconSize: [28, 28], iconAnchor: [14, 14] });
-      if (!keychainMarker) keychainMarker = L.marker([loc.lat, loc.lng], { icon: customIcon }).addTo(leafletMap);
-      else { keychainMarker.setLatLng([loc.lat, loc.lng]); keychainMarker.setIcon(customIcon); }
-      if (accuracyCircle) leafletMap.removeLayer(accuracyCircle);
-      accuracyCircle = L.circle([loc.lat, loc.lng], { radius: Math.min(120, Math.max(12, loc.acc || 25)), color, fillColor: color, fillOpacity: 0.16, weight: 1.5 }).addTo(leafletMap);
-      leafletMap.setView([loc.lat, loc.lng], Math.max(leafletMap.getZoom(), 16));
-    }
-
-    function updateDistanceReadout() {
-      if (!lastKnownLoc || !lastPhonePos) return;
-      const dist = haversineMeters(lastPhonePos.lat, lastPhonePos.lng, lastKnownLoc.lat, lastKnownLoc.lng);
-      document.getElementById('trackerDistTxt').textContent = dist >= 1000 ? `${(dist / 1000).toFixed(2)} km` : `${dist} m`;
-    }
-
-    function getPrivateTrackerTopic() {
-      const k = (cfg.privateKey || '').trim();
-      return k ? `robopet_private_loc/${k}/tracker` : '';
-    }
-
-    function broadcastKeychainLocation(loc) {
-      const privTopic = getPrivateTrackerTopic();
-      if (privTopic && mqttClient && mqttConnected) {
-        mqttClient.publish(privTopic, JSON.stringify({ ...loc, sender: cfg.role }), { qos: 0, retain: true });
-      }
-    }
-
-    function captureKeychainLocation(reason, status = 'LIVE') {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => {
-        const loc = {
-          lat: pos.coords.latitude, lng: pos.coords.longitude, acc: Math.round(pos.coords.accuracy || 20),
-          bat: keychainBat, steps: keychainSteps, status, reason,
-          timeStr: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
-        };
-        lastPhonePos = { lat: loc.lat, lng: loc.lng };
-        updateMapMarker(loc); broadcastKeychainLocation(loc);
-      }, () => {}, { enableHighAccuracy: true, timeout: 8000 });
-    }
-
-    function startLiveGpsWatch() {
-      if (!navigator.geolocation || geoWatchId !== null) return;
-      liveTrackingOn = true;
-      const btn = document.getElementById('btnToggleLiveTrack');
-      btn.textContent = '⏹️ 실시간 추적 중지';
-      btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-[11px] font-extrabold text-white shadow-md active:scale-95 shrink-0';
-      let lastPushMs = 0;
-      geoWatchId = navigator.geolocation.watchPosition((pos) => {
-        lastPhonePos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        if (leafletMap && typeof L !== 'undefined') {
-          if (!myPhoneMarker) myPhoneMarker = L.circleMarker([lastPhonePos.lat, lastPhonePos.lng], { radius: 6, color: '#ffffff', weight: 2, fillColor: '#22c55e', fillOpacity: 1 }).addTo(leafletMap);
-          else myPhoneMarker.setLatLng([lastPhonePos.lat, lastPhonePos.lng]);
-        }
+// ... existing code ... -->
         updateDistanceReadout();
+        updateNavFromGps(lastPhonePos.lat, lastPhonePos.lng);
         if (bleConnected && Date.now() - lastPushMs > 5000) {
-          lastPushMs = Date.now();
-          const loc = {
-            lat: pos.coords.latitude, lng: pos.coords.longitude, acc: Math.round(pos.coords.accuracy || 20),
-            bat: keychainBat, steps: keychainSteps, status: 'LIVE', reason: '실시간 BLE 추적',
-            timeStr: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
-          };
-          updateMapMarker(loc); broadcastKeychainLocation(loc);
-        }
-      }, () => {}, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
-    }
-
-    function stopLiveGpsWatch() {
-      if (geoWatchId !== null) { navigator.geolocation.clearWatch(geoWatchId); geoWatchId = null; }
-      liveTrackingOn = false;
-      const btn = document.getElementById('btnToggleLiveTrack');
-      btn.textContent = '📡 실시간 추적 시작';
-      btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[11px] font-extrabold text-white shadow-md active:scale-95 shrink-0';
-    }
-
-    function openLostMap(provider) {
-      if (!lastKnownLoc) { showToast('아직 기록된 위치가 없어요!'); return; }
-      const { lat, lng } = lastKnownLoc;
-      let url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-      if (provider === 'naver') url = `https://map.naver.com/p/search/${lat},${lng}`;
-      else if (provider === 'kakao') url = `https://map.kakao.com/link/map/내키링위치,${lat},${lng}`;
-      window.open(url, '_blank');
-    }
-
-    function syncWeatherToKeychain() {
-      const city = (document.getElementById('weatherCityInput').value.trim() || '서울').replace(/,/g, ' ');
-      cfg.city = city; localStorage.setItem('rp_city', city);
-      document.getElementById('weatherBadge').textContent = '조회 중...';
-      const fetchByCoords = async (lat, lng) => {
-        try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code&hourly=precipitation_probability&timezone=Asia%2FSeoul&forecast_days=1`;
-          const res = await fetch(url);
-          const data = await res.json();
-          const cur = data.current, hr = new Date().getHours();
-          const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[hr] != null) ? data.hourly.precipitation_probability[hr] : 0;
-          const temp = Number(cur.temperature_2m).toFixed(1), feels = Number(cur.apparent_temperature).toFixed(1), code = Number(cur.weather_code || 0);
-          const pkt = `W:${temp},${feels},${rainProb},${code},${city}`;
-          document.getElementById('weatherBadge').textContent = `${temp}°C · 강수 ${rainProb}%`;
-          document.getElementById('weatherSummary').textContent = `[${city}] 현재 ${temp}°C (체감 ${feels}°C) · 강수확률 ${rainProb}%`;
-          if (bleConnected) { enqueueBlePacket(pkt); showToast(`🌤️ ${city} ${temp}°C 동기화 완료!`); }
-          else showToast(`🌤️ ${temp}°C 조회 완료!`);
-        } catch (_) { document.getElementById('weatherBadge').textContent = '조회 실패'; }
-      };
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition((p) => fetchByCoords(p.coords.latitude, p.coords.longitude), () => fetchByCoords(37.5665, 126.9780), { timeout: 5000 });
-      } else fetchByCoords(37.5665, 126.9780);
-    }
-
-    function syncBusToKeychain() {
-      const stop = (document.getElementById('busStopInput').value.trim() || '출퇴근 정류장').replace(/[|,]/g, ' ');
-      const b1n = document.getElementById('bus1Num').value.trim().replace(/[|,]/g, '');
-      const b1m = parseInt(document.getElementById('bus1Min').value || '0', 10);
-      const b1s = parseInt(document.getElementById('bus1Stops').value || '0', 10);
-      const b2n = document.getElementById('bus2Num').value.trim().replace(/[|,]/g, '');
-      const b2m = parseInt(document.getElementById('bus2Min').value || '0', 10);
-      const b2s = parseInt(document.getElementById('bus2Stops').value || '0', 10);
-      localStorage.setItem('rp_bstop', stop);
-      localStorage.setItem('rp_b1n', b1n); localStorage.setItem('rp_b1m', b1m); localStorage.setItem('rp_b1s', b1s);
-      localStorage.setItem('rp_b2n', b2n); localStorage.setItem('rp_b2m', b2m); localStorage.setItem('rp_b2s', b2s);
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket(`B:${stop}|${b1n},${b1m},${b1s}|${b2n},${b2m},${b2s}`);
-      showToast(`🚌 ${stop} 버스 정보 전송 완료!`);
-    }
-
-    function updateRoleUI() {
-      const btnA = document.getElementById('roleA'), btnB = document.getElementById('roleB');
-      if (cfg.role === 'A') {
-        btnA.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-sky-500 text-white';
-        btnB.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-400';
-        document.getElementById('sendTargetLabel').textContent = '🎯 받는 곳: 연인(B)의 키링';
-      } else {
-        btnB.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-pink-500 text-white';
-        btnA.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-400';
-        document.getElementById('sendTargetLabel').textContent = '🎯 받는 곳: 나(A)의 키링';
-      }
-      document.getElementById('roomCodeBadge').textContent = cfg.room;
-    }
-    updateRoleUI();
-
-    function updateMqttUI(connected, label) {
-      mqttConnected = connected;
-      document.getElementById('mqttDot').className = connected ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0' : 'w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0';
-      document.getElementById('mqttStatusText').textContent = label;
-      document.getElementById('btnMqttLabel').textContent = connected ? '서버 연결됨' : '서버 연결';
-    }
-
-    function updateBleUI(connected, label) {
-      bleConnected = connected;
-      document.getElementById('bleDot').className = connected ? 'w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] shrink-0' : 'w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0';
-      document.getElementById('bleStatusText').textContent = label;
-      document.getElementById('btnBleLabel').textContent = connected ? '키링 연결됨' : '내 키링 연결';
-      const fBadge = document.getElementById('bleForwardBadge');
-      fBadge.textContent = connected ? '⚡ 키링 실시간 전달 ON' : 'BLE 자동전달 대기';
-      fBadge.className = connected
-        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40'
-        : 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400';
-    }
-
-    function getMyInboxTopic() { return `robopet_couple/${cfg.room}/to_${cfg.role}`; }
-    function getPartnerTopic() { return `robopet_couple/${cfg.room}/to_${cfg.role === 'A' ? 'B' : 'A'}`; }
-
-    function connectMqtt() {
-      if (typeof mqtt === 'undefined') return;
-      if (mqttClient) { try { mqttClient.end(true); } catch (_) {} mqttClient = null; }
-      const url = cfg.broker.trim() || DEFAULT_BROKER;
-      updateMqttUI(false, '연결 중...');
-      const opts = { clientId: 'rp_' + Math.random().toString(16).slice(2, 10), clean: true, reconnectPeriod: 3000, connectTimeout: 8000 };
-      if (cfg.user.trim()) opts.username = cfg.user.trim();
-      if (cfg.pass.trim()) opts.password = cfg.pass.trim();
-
-      mqttClient = mqtt.connect(url, opts);
-      mqttClient.on('connect', () => {
-        const topics = [getMyInboxTopic()];
-        const privTopic = getPrivateTrackerTopic();
-        if (privTopic) topics.push(privTopic);
-        mqttClient.subscribe(topics, { qos: 0 }, (err) => {
-          if (!err) { updateMqttUI(true, `연결됨 (${cfg.role})`); showToast('📡 커플 서버 연결 완료!'); }
-        });
-      });
-      mqttClient.on('message', (topic, payload) => {
-        const str = payload.toString();
-        const privTopic = getPrivateTrackerTopic();
-        if (privTopic && topic === privTopic) {
-          try {
-            const loc = JSON.parse(str);
-            if (loc && typeof loc.lat === 'number' && typeof loc.lng === 'number') updateMapMarker(loc);
-          } catch (_) {}
-        } else if (topic === getMyInboxTopic()) {
-          handleIncomingCommand(str);
-        }
-      });
-      mqttClient.on('error', () => updateMqttUI(false, '연결 오류'));
-      mqttClient.on('close', () => { if (mqttConnected) updateMqttUI(false, '재연결 중...'); });
-    }
-
-    function disconnectMqtt() { if (mqttClient) { mqttClient.end(true); mqttClient = null; } updateMqttUI(false, '연결 해제됨'); }
-    function publishToPartner(cmd) {
-      if (document.getElementById('chkSelfTest').checked) handleIncomingCommand(cmd);
-      if (mqttClient && mqttConnected) mqttClient.publish(getPartnerTopic(), cmd, { qos: 0 });
-    }
-
-    function buildNowTimeCmd() {
-      const d = new Date();
-      return `T:${d.getFullYear()},${d.getMonth()+1},${d.getDate()},${d.getHours()},${d.getMinutes()},${d.getSeconds()}`;
-    }
-
-    function handleKeychainNotify(text) {
-      if (text.startsWith('K:')) {
-        const parts = text.slice(2).split(',');
-        keychainBat = parseInt(parts[0], 10);
-        keychainSteps = parseInt(parts[1] || '0', 10);
-        document.getElementById('trackerBatTxt').textContent = `${keychainBat}%`;
-        document.getElementById('ctrlBatBadge').textContent = `키링 ${keychainBat}%`;
-        captureKeychainLocation('실시간 BLE 연결', 'LIVE');
-      } else if (text === 'P:RING') {
-        triggerPhoneFinderAlarm('📱 키링이 휴대폰을 찾고 있어요!', 'RoboPet 키링에서 찾기 버튼을 눌렀습니다.');
-      } else if (text === 'REQ:W') {
-        syncWeatherToKeychain();
-      } else if (text === 'REQ:B') {
-        syncBusToKeychain();
+// ... existing code ... -->
       } else if (text === 'REQ:O') {
         sendTodosToKeychain();
+      } else if (text === 'REQ:V') {
+        pushNavPacketToKeychain(true);
       } else if (text.startsWith('O_DONE:')) {
-        addLog(`✅ 키링에서 할 일 체크 상태 변경됨 (${text})`);
-      } else if (mqttClient && mqttConnected) {
-        mqttClient.publish(getPartnerTopic(), text, { qos: 0 });
-      }
-    }
-
-    window.onNativeReady = function(autoConn, connected) {
-      document.getElementById('chkAutoConnect').checked = !!autoConn;
-      refreshNotifPermBadge();
-      if (connected) window.onNativeBleConnected('RoboPet Keychain');
-    };
-    window.onNativeBatteryUpdate = function(pct, charging) {
-      document.getElementById('phoneBatBadge').textContent = `📱 폰 ${pct}%${charging ? '⚡' : ''}`;
-    };
+// ... existing code ... -->
     window.onNativeVipNotif = function(summary) {
       addLog(`🔔 VIP 알림 전달: ${summary}`);
     };
+    window.onNativeBtConfig = function(enabled, audioMode, carMode, returnPet) {
+      document.getElementById('chkBtAutoOn').checked = !!enabled;
+      document.getElementById('selBtAudioMode').value = String(audioMode);
+      document.getElementById('selBtCarMode').value = String(carMode);
+      document.getElementById('chkBtDiscPet').checked = !!returnPet;
+    };
+    window.onNativeBtAutoEvent = function(devName, kind, targetMode, label) {
+      document.getElementById('btAutoStatusTxt').textContent = `⚡ 최근 전환: ${devName} (${label})`;
+      addLog(`🎧 BT 자동 전환: ${devName} → ${label}`);
+      showToast(`⚡ ${label}`);
+    };
+    window.onNativeHeadingUpdate = function(heading) {
+      navHeading = ((Math.round(heading) % 360) + 360) % 360;
+      updateNavVisualUI();
+      pushNavPacketToKeychain(false);
+    };
     window.onNativeBleScanning = function() { updateBleUI(false, '주변 키링 탐색 중...'); };
-    window.onNativeBleConnected = function(devName) {
-      updateBleUI(true, devName || 'RoboPet Keychain');
-      enqueueBlePacket(buildNowTimeCmd());
-      captureKeychainLocation('자동 BLE 연결됨', 'LIVE');
-      startLiveGpsWatch();
-      syncWeatherToKeychain();
-      clearInterval(weatherAutoTimer);
-      weatherAutoTimer = setInterval(() => syncWeatherToKeychain(), 900000);
-      showToast('🔗 내 키링과 자동 연결되었습니다!');
-    };
-    window.onNativeBleDisconnected = function(intentional) {
-      clearInterval(weatherAutoTimer);
-      updateBleUI(false, intentional ? '연결 해제됨' : '재연결 대기 중...');
-      captureKeychainLocation('연결 끊김(분실 지점)', 'LOST');
-      if (!intentional && document.getElementById('chkAntiLoss').checked) {
-        triggerPhoneFinderAlarm('⚠️ 키링 연결이 끊어졌어요!', '방금 끊어진 위치가 지도에 자동 저장되었습니다.');
-      }
-    };
-    window.onNativeBleData = function(msg) { handleKeychainNotify((msg || '').trim()); };
-
-    async function connectBle() {
-      if (isNativeApp) { window.AndroidBridge.connectNow(); return; }
-      if (!navigator.bluetooth) { showToast('블루투스를 지원하지 않는 환경입니다.'); return; }
-      try {
-        intentionalBleDisconnect = false;
-        updateBleUI(false, '키링 찾는 중...');
-        bleDevice = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'RoboPet' }], optionalServices: [SERVICE_UUID] });
-        bleDevice.addEventListener('gattserverdisconnected', () => { bleDrawRxChar = null; bleDrawTxChar = null; window.onNativeBleDisconnected(intentionalBleDisconnect); });
-        const server = await bleDevice.gatt.connect();
-        const service = await server.getPrimaryService(SERVICE_UUID);
-        bleDrawRxChar = await service.getCharacteristic(DRAW_RX_UUID);
-        try {
-          bleDrawTxChar = await service.getCharacteristic(DRAW_TX_UUID);
-          await bleDrawTxChar.startNotifications();
-          bleDrawTxChar.addEventListener('characteristicvaluechanged', (ev) => handleKeychainNotify(new TextDecoder().decode(ev.target.value).trim()));
-        } catch (_) {}
-        window.onNativeBleConnected(bleDevice.name || 'RoboPet Keychain');
-      } catch (_) { updateBleUI(false, '미연결'); }
-    }
-
-    function disconnectBle() {
-      if (isNativeApp) { window.AndroidBridge.disconnectNow(); return; }
-      intentionalBleDisconnect = true;
-      if (bleDevice && bleDevice.gatt.connected) bleDevice.gatt.disconnect();
-      updateBleUI(false, '미연결');
-    }
-
-    function enqueueBlePacket(cmdStr) {
-      if (!bleConnected) return;
-      if (isNativeApp) { window.AndroidBridge.sendBle(cmdStr); return; }
-      if (!bleDrawRxChar) return;
-      bleQueue.push(cmdStr); drainBleQueue();
-    }
-
-    async function drainBleQueue() {
-      if (bleWriting || bleQueue.length === 0 || !bleDrawRxChar) return;
-      bleWriting = true; const encoder = new TextEncoder();
-      while (bleQueue.length > 0 && bleConnected && bleDrawRxChar) {
-        const msg = bleQueue.shift();
-        try {
-          const data = encoder.encode(msg);
-          if (bleDrawRxChar.properties.writeWithoutResponse) await bleDrawRxChar.writeValueWithoutResponse(data);
-          else await bleDrawRxChar.writeValue(data);
-          await new Promise(r => setTimeout(r, 22));
-        } catch (_) { break; }
-      }
-      bleWriting = false;
-    }
-
-    function drawSegment(ctx, x0, y0, x1, y1, hexCol, r) {
-      ctx.strokeStyle = '#' + hexCol; ctx.fillStyle = '#' + hexCol;
-      ctx.lineWidth = r * 2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x1, y1, r, 0, Math.PI * 2); ctx.fill();
-    }
-
-    function showHeartEffect(text) {
-      document.getElementById('heartOverlayText').textContent = text || '연인이 콕 찔렀어요!';
-      const ov = document.getElementById('heartOverlay');
-      ov.classList.remove('hidden', 'heart-pop'); void ov.offsetWidth; ov.classList.add('heart-pop');
-      setTimeout(() => ov.classList.add('hidden'), 1850);
-    }
-
-    function handleIncomingCommand(cmd) {
-      if (!cmd) return;
-      enqueueBlePacket(cmd);
-      if (cmd === 'C') { clearCanvasCtx(recvCtx); receivedReplayLog = []; }
-      else if (cmd === 'S') { showToast('💾 연인이 그림을 키링에 저장했어요!'); playChime(); }
-      else if (cmd === 'H') { showHeartEffect('연인이 콕 찔렀어요!'); playChime(); showToast('💓 하트 콕 찌르기 도착!'); }
-      else if (cmd.startsWith('Q:')) {
-        const idx = Math.max(0, Math.min(5, parseInt(cmd.slice(2), 10) || 0));
-        showHeartEffect(QUICK_TALK_TEXT[idx]); playChime(); showToast(`💌 연인 톡톡: ${QUICK_TALK_TEXT[idx]}`);
-      } else if (cmd.startsWith('Y:')) { showToast('💖 연인이 디데이를 동기화했어요!'); playChime(); }
-      else if (cmd.startsWith('D:')) {
-        receivedReplayLog.push(cmd); if (receivedReplayLog.length > 400) receivedReplayLog.shift();
-        const body = cmd.slice(2), p1 = body.indexOf(','), p2 = body.indexOf(',', p1 + 1);
-        if (p1 > 0 && p2 > p1) {
-          const hexCol = body.slice(0, p1), r = Math.max(1, Math.min(12, parseInt(body.slice(p1 + 1, p2), 10) || 3));
-          body.slice(p2 + 1).split(';').forEach(seg => {
-            const nums = seg.split(',').map(Number);
-            if (nums.length === 4 && nums.every(n => !Number.isNaN(n))) drawSegment(recvCtx, nums[0], nums[1], nums[2], nums[3], hexCol, r);
-          });
-        }
-        if (document.getElementById('panelReceive').classList.contains('hidden')) document.getElementById('unreadBadge').classList.remove('hidden');
-      }
-    }
-
-    function getPos(e) {
-      const rect = sendCanvas.getBoundingClientRect();
-      return [Math.max(0, Math.min(239, Math.round((e.clientX - rect.left) * 240 / rect.width))),
-              Math.max(0, Math.min(279, Math.round((e.clientY - rect.top) * 280 / rect.height)))];
-    }
-    function queueStroke(x0, y0, x1, y1, col = curColor, rad = penRadius) {
-      strokeBatch.push({ col, rad, seg: `${x0},${y0},${x1},${y1}` });
-      if (strokeBatch.length >= 6) flushStrokeBatch();
-      else if (!batchTimer) batchTimer = setTimeout(flushStrokeBatch, 45);
-    }
-    function flushStrokeBatch() {
-      clearTimeout(batchTimer); batchTimer = null;
-      while (strokeBatch.length > 0) {
-        const first = strokeBatch[0], segs = [];
-        while (strokeBatch.length > 0 && segs.length < 7 && strokeBatch[0].col === first.col && strokeBatch[0].rad === first.rad) segs.push(strokeBatch.shift().seg);
-        publishToPartner(`D:${first.col},${first.rad},${segs.join(';')}`);
-      }
-    }
-
-    sendCanvas.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); sendCanvas.setPointerCapture(e.pointerId); isDrawing = true;
-      [lastX, lastY] = getPos(e); drawSegment(sendCtx, lastX, lastY, lastX, lastY, curColor, penRadius); queueStroke(lastX, lastY, lastX, lastY);
-    });
-    sendCanvas.addEventListener('pointermove', (e) => {
-      if (!isDrawing) return; e.preventDefault(); const [nx, ny] = getPos(e);
-      if (Math.hypot(nx - lastX, ny - lastY) < 2) return;
-      drawSegment(sendCtx, lastX, lastY, nx, ny, curColor, penRadius); queueStroke(lastX, lastY, nx, ny); lastX = nx; lastY = ny;
-    });
-    sendCanvas.addEventListener('pointerup', () => { isDrawing = false; flushStrokeBatch(); });
-    sendCanvas.addEventListener('pointercancel', () => { isDrawing = false; flushStrokeBatch(); });
-
-    function sendQuickTalk(idx) { publishToPartner(`Q:${idx}`); showToast(`💌 "${QUICK_TALK_TEXT[idx]}" 전송 완료!`); }
-    function stampShape(kind) {
-      let pts = [], col = curColor === '000000' ? 'FB7185' : curColor;
-      if (kind === 'heart') {
-        col = 'FB7185';
-        for (let t = 0; t <= Math.PI * 2 + 0.2; t += 0.28)
-          pts.push([Math.round(120 + 4.3 * 16 * Math.pow(Math.sin(t), 3)), Math.round(135 - 4.3 * (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)))]);
-      } else if (kind === 'star') {
-        col = 'FACC15';
-        for (let i = 0; i <= 10; i++) { const r = i%2===0?64:28, a = -Math.PI/2 + i*Math.PI/5; pts.push([Math.round(120+Math.cos(a)*r), Math.round(140+Math.sin(a)*r)]); }
-      } else {
-        col = '22E8FF';
-        drawSegment(sendCtx, 82, 115, 82, 128, col, 7); queueStroke(82, 115, 82, 128, col, 7);
-        drawSegment(sendCtx, 158, 115, 158, 128, col, 7); queueStroke(158, 115, 158, 128, col, 7);
-        for (let a = 0.2*Math.PI; a <= 0.8*Math.PI; a += 0.18) pts.push([Math.round(120+Math.cos(a)*34), Math.round(148+Math.sin(a)*28)]);
-      }
-      for (let i = 1; i < pts.length; i++) { drawSegment(sendCtx, pts[i-1][0], pts[i-1][1], pts[i][0], pts[i][1], col, 4); queueStroke(pts[i-1][0], pts[i-1][1], pts[i][0], pts[i][1], col, 4); }
-      flushStrokeBatch(); showToast('✨ 스탬프 전송!');
-    }
-
-    document.querySelectorAll('.swatch-btn').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); curColor = btn.dataset.color;
-    }));
-    document.getElementById('penSize').addEventListener('input', (e) => { penRadius = parseInt(e.target.value, 10); document.getElementById('penSizeVal').textContent = penRadius + 'px'; });
-    document.getElementById('btnClearRemote').addEventListener('click', () => { clearCanvasCtx(sendCtx); publishToPartner('C'); showToast('🗑️ 지웠어요!'); });
-    document.getElementById('btnSaveRemote').addEventListener('click', () => { flushStrokeBatch(); publishToPartner('S'); showToast('💾 저장 신호 발송!'); });
-    document.getElementById('btnSendHeart').addEventListener('click', () => { publishToPartner('H'); showToast('💓 하트 콕 찌르기 발송!'); });
-    document.getElementById('btnConnectMqtt').addEventListener('click', () => mqttConnected ? disconnectMqtt() : connectMqtt());
-    document.getElementById('btnConnectBle').addEventListener('click', () => bleConnected ? disconnectBle() : connectBle());
-    document.getElementById('btnToggleLiveTrack').addEventListener('click', () => liveTrackingOn ? stopLiveGpsWatch() : startLiveGpsWatch());
-    document.getElementById('btnSyncWeather').addEventListener('click', syncWeatherToKeychain);
-    document.getElementById('btnSyncBus').addEventListener('click', syncBusToKeychain);
-    document.getElementById('chkAntiLoss').addEventListener('change', (e) => localStorage.setItem('rp_antiloss', e.target.checked ? '1' : '0'));
-    document.getElementById('btnSavePrivateLocKey').addEventListener('click', () => {
-      cfg.privateKey = document.getElementById('privateLocKeyInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      document.getElementById('privateLocKeyInput').value = cfg.privateKey;
-      localStorage.setItem('rp_priv_loc_key', cfg.privateKey);
-      if (mqttConnected) connectMqtt();
-      showToast(cfg.privateKey ? '🔑 기기 동기화 코드가 적용되었습니다!' : '📱 현재 폰 전용 저장으로 설정됨!');
-    });
-
-    document.getElementById('btnRingKeychain').addEventListener('click', () => {
-      if (bleConnected) { enqueueBlePacket('F:1'); showToast('🚨 키링 사이렌을 울립니다!'); }
-      else showToast('근처에서 "내 키링 연결" 후 눌러주세요!');
-    });
-    document.getElementById('btnStopKeychain').addEventListener('click', () => {
-      if (bleConnected) enqueueBlePacket('F:0');
-      showToast('🔇 키링 사이렌 끄기 전송!');
-    });
-    document.getElementById('btnSaveOwner').addEventListener('click', () => {
-      const v = document.getElementById('ownerContactInput').value.trim();
-      if (!v) { showToast('연락처를 입력해 주세요!'); return; }
-      localStorage.setItem('rp_owner', v);
-      if (!bleConnected) { showToast('저장됨! 키링 연결 후 다시 누르면 적용돼요.'); return; }
-      enqueueBlePacket(`L:${v}`); showToast('🆘 키링에 분실 연락처 저장 완료!');
-    });
-    document.getElementById('btnSyncLastToBle').addEventListener('click', () => {
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket('C'); receivedReplayLog.forEach(p => enqueueBlePacket(p)); showToast('🔄 그림 재전송 중...');
-    });
-
-    function buildDdayCmd() {
-      const dateStr = document.getElementById('ddayDateInput').value || '2026-01-01';
-      const label = (document.getElementById('ddayLabelInput').value.trim() || '우리 함께한 날').replace(/,/g, ' ');
-      const [y, m, d] = dateStr.split('-').map(Number);
-      localStorage.setItem('rp_dday', dateStr); localStorage.setItem('rp_dlabel', label);
-      return `Y:${y},${m},${d},${label}`;
-    }
-    document.getElementById('btnSyncClockDday').addEventListener('click', () => {
-      const goal = Math.max(500, Math.min(50000, parseInt(document.getElementById('stepGoalInput').value, 10) || 8000));
-      localStorage.setItem('rp_goal', String(goal));
-      if (!bleConnected) { showToast('먼저 "내 키링 연결"을 눌러주세요!'); return; }
-      enqueueBlePacket(buildNowTimeCmd()); enqueueBlePacket(buildDdayCmd()); enqueueBlePacket(`G:${goal}`);
-      showToast('✅ 시간 + 디데이 + 만보기 동기화 완료!');
-    });
-    document.getElementById('btnSendDdayToPartner').addEventListener('click', () => {
-      publishToPartner(buildDdayCmd()); showToast('💌 연인에게 디데이 전송!');
-    });
-    document.getElementById('roleA').addEventListener('click', () => { cfg.role = 'A'; localStorage.setItem('rp_role', 'A'); updateRoleUI(); if (mqttConnected) connectMqtt(); });
-    document.getElementById('roleB').addEventListener('click', () => { cfg.role = 'B'; localStorage.setItem('rp_role', 'B'); updateRoleUI(); if (mqttConnected) connectMqtt(); });
-
-    const tabs = [
-      { btn: document.getElementById('tabControl'), panel: document.getElementById('panelControl'), cls: 'bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-md' },
-      { btn: document.getElementById('tabSend'),    panel: document.getElementById('panelSend'),    cls: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md' },
-      { btn: document.getElementById('tabReceive'), panel: document.getElementById('panelReceive'), cls: 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-md' },
-      { btn: document.getElementById('tabSync'),    panel: document.getElementById('panelSync'),    cls: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md' },
-      { btn: document.getElementById('tabLive'),    panel: document.getElementById('panelLive'),    cls: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-md' }
-    ];
-    tabs.forEach((t, idx) => t.btn.addEventListener('click', () => {
-      tabs.forEach((x, i) => {
-        x.btn.className = (i === idx) ? `py-2 rounded-xl text-[10px] font-bold transition relative ${x.cls}` : 'py-2 rounded-xl text-[10px] font-bold text-slate-400 hover:text-slate-200 transition relative';
-        x.panel.classList.toggle('hidden', i !== idx);
-      });
-      if (idx === 0) refreshNotifPermBadge();
-      if (idx === 2) document.getElementById('unreadBadge').classList.add('hidden');
-      if (idx === 4) {
-        initLiveMap();
-        setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 120);
-      }
-    }));
-
-    const modal = document.getElementById('settingsModal');
-    document.getElementById('btnOpenSettings').addEventListener('click', () => {
-      document.getElementById('inputRoom').value = cfg.room;
-      document.getElementById('inputPrivateLocKey').value = cfg.privateKey;
-      document.getElementById('inputBroker').value = cfg.broker;
-      document.getElementById('inputUser').value = cfg.user;
-      document.getElementById('inputPass').value = cfg.pass;
-      modal.classList.remove('hidden');
-    });
-    document.getElementById('btnCloseSettings').addEventListener('click', () => modal.classList.add('hidden'));
+// ... existing code ... -->
     document.getElementById('btnSaveSettings').addEventListener('click', () => {
       cfg.room = (document.getElementById('inputRoom').value.trim() || 'couple-demo-2026').replace(/[^a-zA-Z0-9_-]/g, '');
       cfg.privateKey = document.getElementById('inputPrivateLocKey').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -1481,8 +747,266 @@
       updateRoleUI(); modal.classList.add('hidden'); connectMqtt();
     });
 
+    // ---------------------------------------------------------
+    // 🎧 블루투스 기기 연결 자동 전환 설정 핸들러
+    // ---------------------------------------------------------
+    function saveBtAutoSettings() {
+      const enabled = document.getElementById('chkBtAutoOn').checked;
+      const audioMode = parseInt(document.getElementById('selBtAudioMode').value, 10) || 7;
+      const carMode = parseInt(document.getElementById('selBtCarMode').value, 10) || 19;
+      const returnPet = document.getElementById('chkBtDiscPet').checked;
+      localStorage.setItem('rp_bt_cfg', JSON.stringify({ enabled, audioMode, carMode, returnPet }));
+      if (isNativeApp) {
+        window.AndroidBridge.setBtAutoConfig(enabled, audioMode, carMode, returnPet);
+      }
+      showToast('🎧 블루투스 자동 전환 설정 저장 완료!');
+    }
+    try {
+      const savedBt = JSON.parse(localStorage.getItem('rp_bt_cfg') || 'null');
+      if (savedBt) window.onNativeBtConfig(savedBt.enabled, savedBt.audioMode, savedBt.carMode, savedBt.returnPet);
+    } catch (_) {}
+
+    document.getElementById('btnSaveBtAuto').addEventListener('click', saveBtAutoSettings);
+    document.getElementById('chkBtAutoOn').addEventListener('change', saveBtAutoSettings);
+    document.getElementById('btnTestBtAudio').addEventListener('click', () => {
+      saveBtAutoSettings();
+      if (isNativeApp) window.AndroidBridge.testBtAutoSwitch('audio');
+      else {
+        const m = parseInt(document.getElementById('selBtAudioMode').value, 10) || 7;
+        enqueueBlePacket(`M:AUTO,${m},이어폰 연결 테스트`);
+        showToast('🎧 이어폰 자동 전환 테스트 전송!');
+      }
+    });
+    document.getElementById('btnTestBtCar').addEventListener('click', () => {
+      saveBtAutoSettings();
+      if (isNativeApp) window.AndroidBridge.testBtAutoSwitch('car');
+      else {
+        const m = parseInt(document.getElementById('selBtCarMode').value, 10) || 19;
+        enqueueBlePacket(`M:AUTO,${m},차량 연결 테스트`);
+        showToast('🚗 차량 자동 전환 테스트 전송!');
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 🧭 네이버지도 스타일 나침반 길찾기 & 대중교통 연동
+    // ---------------------------------------------------------
+    function sanitizeNavField(str, maxChars) {
+      const clean = (str || '').replace(/[|,\r\n]/g, ' ').replace(/\s+/g, ' ').trim();
+      return clean.length > maxChars ? clean.slice(0, maxChars) : clean;
+    }
+
+    function headingToKor(deg) {
+      const dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+      return dirs[Math.round(((deg % 360) / 45)) % 8];
+    }
+
+    function calcBearing(lat1, lon1, lat2, lon2) {
+      const toRad = (d) => d * Math.PI / 180;
+      const toDeg = (r) => r * 180 / Math.PI;
+      const dLon = toRad(lon2 - lon1);
+      const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+      const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+                Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+      return (toDeg(Math.atan2(y, x)) + 360) % 360;
+    }
+
+    function getNavMetrics() {
+      if (!navTarget || !lastPhonePos) return { brg: -1, dist: 0 };
+      const dist = haversineMeters(lastPhonePos.lat, lastPhonePos.lng, navTarget.lat, navTarget.lng);
+      const brg = Math.round(calcBearing(lastPhonePos.lat, lastPhonePos.lng, navTarget.lat, navTarget.lng));
+      return { brg, dist };
+    }
+
+    function updateNavVisualUI() {
+      document.getElementById('navHeadingBadge').textContent = `${headingToKor(navHeading)} ${navHeading}°`;
+      document.getElementById('navCurLocText').textContent = `📍 ${navCurAddr}`;
+      const m = getNavMetrics();
+      const relDeg = (m.brg >= 0) ? ((m.brg - navHeading + 360) % 360) : ((360 - navHeading) % 360);
+      // 화살표 문자 ➤ 는 기본이 오른쪽(90도)이므로 -90 보정
+      document.getElementById('navArrowPreview').style.transform = `rotate(${relDeg - 90}deg)`;
+      if (navTarget && m.brg >= 0) {
+        document.getElementById('navDistBadge').textContent = m.dist >= 1000 ? `${(m.dist / 1000).toFixed(1)}km` : `${m.dist}m`;
+        if (m.dist <= 35) navStepText = `${navTarget.name} 도착 근처!`;
+      } else {
+        document.getElementById('navDistBadge').textContent = '--';
+      }
+      document.getElementById('navStepPreview').textContent = navStepText;
+      document.getElementById('navDirLabel').textContent = `🚇 ${navTransitText}`;
+    }
+
+    function pushNavPacketToKeychain(force) {
+      if (!bleConnected) return;
+      const now = Date.now();
+      if (!force && now - navLastPushMs < 360) return;
+      navLastPushMs = now;
+
+      const m = getNavMetrics();
+      const dest = navTarget ? sanitizeNavField(navTarget.name, 12) : '-';
+      const step = sanitizeNavField(navStepText, 18);
+      const transit = sanitizeNavField(navTransitText, 20);
+      const curLoc = sanitizeNavField(navCurAddr, 14);
+      const pkt = `V:${Math.round(navHeading)},${m.brg},${m.dist},${dest}|${step}|${transit}|${curLoc}`;
+      enqueueBlePacket(pkt);
+    }
+
+    async function reverseGeocodeCurrent(lat, lng) {
+      if (navLastRevGeoPos && haversineMeters(navLastRevGeoPos.lat, navLastRevGeoPos.lng, lat, lng) < 150) return;
+      navLastRevGeoPos = { lat, lng };
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ko`);
+        const data = await res.json();
+        const a = data.address || {};
+        const shortLoc = [a.borough || a.city || a.county, a.suburb || a.neighbourhood || a.quarter || a.road].filter(Boolean).join(' ');
+        if (shortLoc) {
+          navCurAddr = shortLoc;
+          localStorage.setItem('rp_nav_cur', navCurAddr);
+          updateNavVisualUI();
+          pushNavPacketToKeychain(false);
+        }
+      } catch (_) {}
+    }
+
+    function updateNavFromGps(lat, lng) {
+      reverseGeocodeCurrent(lat, lng);
+      if (navTarget || navCompassOn) {
+        updateNavVisualUI();
+        pushNavPacketToKeychain(false);
+      }
+    }
+
+    function setNavCompassActive(on) {
+      navCompassOn = on;
+      const btn = document.getElementById('btnNavToggleCompass');
+      btn.textContent = on ? '⏹️ 나침반 끄기' : '🧭 나침반 ON';
+      btn.className = on
+        ? 'py-2 rounded-xl bg-rose-600/30 border border-rose-500/60 text-[11px] font-extrabold text-rose-200 active:scale-95'
+        : 'py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/50 text-[11px] font-extrabold text-emerald-200 active:scale-95';
+
+      if (isNativeApp) {
+        window.AndroidBridge.setCompassActive(on);
+      }
+      if (on) {
+        startLiveGpsWatch();
+        if (bleConnected) enqueueBlePacket('M:APP,19');
+        pushNavPacketToKeychain(true);
+        showToast('🧭 실시간 나침반 내비를 시작합니다!');
+      } else {
+        showToast('🧭 나침반 센서 전송을 중지했어요.');
+      }
+    }
+
+    // 웹 브라우저(비APK) 테스트용 폴백 나침반
+    if (!isNativeApp && window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', (e) => {
+        if (!navCompassOn) return;
+        const h = typeof e.webkitCompassHeading === 'number'
+          ? e.webkitCompassHeading
+          : (typeof e.alpha === 'number' ? (360 - e.alpha) : null);
+        if (h !== null) window.onNativeHeadingUpdate(h);
+      });
+    }
+
+    async function searchNavDestination() {
+      const q = document.getElementById('navDestInput').value.trim();
+      if (!q) { showToast('목적지를 입력해 주세요! (예: 강남역)'); return; }
+      showToast(`🔍 "${q}" 경로 탐색 중...`);
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&accept-language=ko&q=${encodeURIComponent(q)}`);
+        const list = await res.json();
+        if (!list || list.length === 0) {
+          showToast('목적지를 찾지 못했어요. 역/동 이름으로 다시 검색해 보세요!');
+          return;
+        }
+        const hit = list[0];
+        navTarget = { name: q, lat: parseFloat(hit.lat), lng: parseFloat(hit.lon) };
+
+        if (!lastPhonePos && navigator.geolocation) {
+          await new Promise((resolve) => {
+            navigator.geolocation.getCurrentPosition((p) => {
+              lastPhonePos = { lat: p.coords.latitude, lng: p.coords.longitude };
+              reverseGeocodeCurrent(lastPhonePos.lat, lastPhonePos.lng);
+              resolve();
+            }, () => resolve(), { timeout: 4500 });
+          });
+        }
+
+        // OSRM 도보 경로 추정(거리·예상 도보시간·지도 경로선)
+        if (lastPhonePos) {
+          const dist = haversineMeters(lastPhonePos.lat, lastPhonePos.lng, navTarget.lat, navTarget.lng);
+          const walkMin = Math.max(1, Math.round(dist / 70));
+          navStepText = `방향 따라 이동 (도보 약 ${walkMin}분)`;
+
+          try {
+            const rRes = await fetch(`https://router.project-osrm.org/route/v1/foot/${lastPhonePos.lng},${lastPhonePos.lat};${navTarget.lng},${navTarget.lat}?overview=full&geometries=geojson`);
+            const rData = await rRes.json();
+            if (rData.routes && rData.routes[0]) {
+              const rt = rData.routes[0];
+              const rMin = Math.max(1, Math.round(rt.duration / 60));
+              const rDist = Math.round(rt.distance);
+              navStepText = rDist >= 1000 ? `약 ${(rDist/1000).toFixed(1)}km · 도보 ${rMin}분` : `${rDist}m · 도보 ${rMin}분`;
+              initLiveMap();
+              if (leafletMap && typeof L !== 'undefined') {
+                const coords = rt.geometry.coordinates.map(([ln, lt]) => [lt, ln]);
+                if (navRouteLine) leafletMap.removeLayer(navRouteLine);
+                navRouteLine = L.polyline(coords, { color: '#22c55e', weight: 4, opacity: 0.9 }).addTo(leafletMap);
+                if (navDestMarker) leafletMap.removeLayer(navDestMarker);
+                navDestMarker = L.circleMarker([navTarget.lat, navTarget.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#22c55e', fillOpacity: 1 }).addTo(leafletMap).bindPopup(`🏁 ${navTarget.name}`);
+                leafletMap.fitBounds(navRouteLine.getBounds(), { padding: [24, 24] });
+              }
+            }
+          } catch (_) {}
+        } else {
+          navStepText = `${q} 방향 탐색 준비`;
+        }
+
+        updateNavVisualUI();
+        setNavCompassActive(true);
+        pushNavPacketToKeychain(true);
+        addLog(`🧭 경로 탐색 시작: ${q}`);
+      } catch (_) {
+        showToast('경로 검색 중 네트워크 오류가 발생했어요.');
+      }
+    }
+
+    document.getElementById('btnNavSearch').addEventListener('click', searchNavDestination);
+    document.getElementById('btnNavToggleCompass').addEventListener('click', () => setNavCompassActive(!navCompassOn));
+
+    document.getElementById('btnNavSendTransit').addEventListener('click', () => {
+      const txt = document.getElementById('navTransitInput').value.trim();
+      navTransitText = txt || '대중교통 정보 없음';
+      localStorage.setItem('rp_nav_transit', txt);
+      updateNavVisualUI();
+      pushNavPacketToKeychain(true);
+      showToast('🚇 대중교통 경로를 키링에 반영했어요!');
+    });
+
+    document.getElementById('btnNavOpenNaver').addEventListener('click', () => {
+      const destName = navTarget ? navTarget.name : document.getElementById('navDestInput').value.trim();
+      if (navTarget && lastPhonePos) {
+        // 네이버 지도 대중교통 길찾기 바로 열기
+        const url = `https://map.naver.com/p/directions/${lastPhonePos.lng},${lastPhonePos.lat},현재위치/${navTarget.lng},${navTarget.lat},${encodeURIComponent(navTarget.name)}/-/transit`;
+        window.open(url, '_blank');
+      } else if (destName) {
+        window.open(`https://map.naver.com/p/search/${encodeURIComponent(destName)}`, '_blank');
+      } else {
+        window.open('https://map.naver.com/', '_blank');
+      }
+    });
+
+    document.getElementById('btnNavClear').addEventListener('click', () => {
+      navTarget = null;
+      navStepText = '경로 안내가 종료되었습니다';
+      setNavCompassActive(false);
+      if (leafletMap && navRouteLine) { leafletMap.removeLayer(navRouteLine); navRouteLine = null; }
+      if (leafletMap && navDestMarker) { leafletMap.removeLayer(navDestMarker); navDestMarker = null; }
+      enqueueBlePacket('V_CLR');
+      updateNavVisualUI();
+      showToast('⏹️ 경로 안내를 종료했어요.');
+    });
+
     connectMqtt();
     refreshNotifPermBadge();
   </script>
 </body>
 </html>
+```
