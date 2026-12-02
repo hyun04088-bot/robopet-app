@@ -1,4 +1,3 @@
-```java
 package com.robopet.app;
 
 import android.app.Notification;
@@ -91,4 +90,3 @@ public class RoboPetNotifService extends NotificationListenerService {
         return out;
     }
 }
-```
