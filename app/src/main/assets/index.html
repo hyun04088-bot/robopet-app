@@ -120,7 +120,7 @@
               </button>
               <button onclick="openCategoryInDirectory('play')" class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-left transition">
                 <div class="flex items-center gap-2"><span class="text-[11px] font-bold text-purple-400 w-5">05</span><span class="text-[12px] font-semibold text-white">오락실 · 힐링</span></div>
-                <span class="text-[10px] text-white/45">10종 PixelFX · 8비트BGM · 연못</span>
+                <span class="text-[10px] text-white/45">14종 PixelFX · 디펜스 · BGM</span>
               </button>
             </div>
           </div>
@@ -191,7 +191,7 @@
 
 
     <!-- =====================================================================
-         [TAB 2] 목차 (DIRECTORY): 22개 전체 앱을 5대 목차로 깔끔히 정리
+         [TAB 2] 목차 (DIRECTORY): 22개 전체 앱을 5대 목차로 정리
          ===================================================================== -->
     <section id="tab-directory" class="hidden space-y-4">
       <div class="px-1 flex items-end justify-between">
@@ -276,11 +276,133 @@
 
 
     <!-- =====================================================================
+         [TAB 3] 짤피드 (FEED VAULT): 1,000+ 감성 짤피드 금고 & 셰이더 4종
+         ===================================================================== -->
+    <section id="tab-feed" class="hidden space-y-4">
+
+      <!-- 금고 현황 & 랜덤 전송 헤더 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-sky-500">1,000+ AESTHETIC VAULT</p>
+            <h2 class="text-[16px] font-bold mt-0.5">감성 짤피드 금고</h2>
+          </div>
+          <span id="vaultCountBadge" class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[11px] font-bold">0 / 1,000</span>
+        </div>
+
+        <div id="feedTransferWrap" class="hidden space-y-1">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-sky-500">
+            <span id="feedTransferLabel">키링으로 전송 중...</span>
+            <span id="feedTransferPct">0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+            <div id="feedTransferBar" class="h-full bg-sky-500 transition-all duration-100" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="pushRandomFeedToKeyring()" class="py-2.5 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold active:scale-95 transition">
+            랜덤 짤 1종 전송
+          </button>
+          <button onclick="clearAllVaultClips()" class="py-2.5 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500 text-[12px] font-semibold active:scale-95 transition">
+            금고 전체 비우기
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. 키링 내장 0KB 실시간 셰이더 4종 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[14px] font-bold">키링 내장 실시간 셰이더 (0KB)</h3>
+          <span class="text-[10px] font-semibold text-emerald-500">즉시 전환</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectBuiltinShader(0, '눈 내리는 픽셀 폭포')" class="p-3 rounded-2xl bg-gradient-to-br from-slate-800 to-sky-950 text-left text-white active:scale-95 transition">
+            <div class="text-[12px] font-bold">눈 내리는 픽셀 폭포</div>
+            <div class="text-[10px] text-sky-300 mt-0.5">도트 폭포 · 설화 나무</div>
+          </button>
+          <button onclick="selectBuiltinShader(1, '필름 야경 빗방울')" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-950 to-neutral-950 text-left text-white active:scale-95 transition">
+            <div class="text-[12px] font-bold">필름 야경 빗방울</div>
+            <div class="text-[10px] text-rose-300 mt-0.5">그린 필름 · 붉은 보케</div>
+          </button>
+          <button onclick="selectBuiltinShader(2, '다크 네온 글리치')" class="p-3 rounded-2xl bg-gradient-to-br from-blue-950 to-black text-left text-white active:scale-95 transition">
+            <div class="text-[12px] font-bold">다크 네온 글리치</div>
+            <div class="text-[10px] text-blue-300 mt-0.5">블루 도트 · 스캔라인</div>
+          </button>
+          <button onclick="selectBuiltinShader(3, '드림 노을 · EXIT')" class="p-3 rounded-2xl bg-gradient-to-br from-purple-950 via-rose-950 to-orange-950 text-left text-white active:scale-95 transition">
+            <div class="text-[12px] font-bold">드림 노을 · EXIT</div>
+            <div class="text-[10px] text-amber-300 mt-0.5">구름 노을 · 빛나는 문</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. 내 폰 갤러리 일괄 압축 추가 & 오프라인 시그니처 팩 생성 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div>
+          <h3 class="text-[14px] font-bold">짤피드 추가 (자동 32색 RLE 압축)</h3>
+          <p class="text-[11px] text-neutral-400 mt-0.5">갤러리 동영상·움짤·이미지를 여러 개 고르면 약 20KB 초경량 포맷으로 압축해 최대 1,000개까지 보관합니다.</p>
+        </div>
+
+        <input id="vaultFileInput" type="file" accept="video/*,image/*" multiple class="hidden" onchange="handleGalleryFilesImport(this.files)" />
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="document.getElementById('vaultFileInput').click()" class="py-2.5 px-3 rounded-xl bg-rose-500 text-white text-[12px] font-bold active:scale-95 transition">
+            갤러리 일괄 추가
+          </button>
+          <button onclick="generateStarterMoodPack()" class="py-2.5 px-3 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[12px] font-bold active:scale-95 transition">
+            감성 시그니처 12종 생성
+          </button>
+        </div>
+
+        <details class="rounded-2xl bg-[#F6F6F4] dark:bg-[#1C1F27] p-3">
+          <summary class="text-[12px] font-bold cursor-pointer select-none">무료 API 감성 짤 자동 수집 (GIPHY / Pexels)</summary>
+          <div class="mt-3 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="apiProviderSel" class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] font-semibold outline-none">
+                <option value="giphy">GIPHY GIF (추천)</option>
+                <option value="pexels">Pexels Video</option>
+              </select>
+              <select id="apiMoodTagSel" class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] font-semibold outline-none">
+                <option value="dark aesthetic night">필름 야경 · 다크</option>
+                <option value="dreamcore liminal sunset">드림코어 · 노을</option>
+                <option value="neon blue glitch">다크 네온 글리치</option>
+                <option value="lofi pixel waterfall rain">픽셀 폭포 · 로파이</option>
+              </select>
+            </div>
+            <input id="apiKeyInput" type="text" placeholder="무료 GIPHY 또는 Pexels API 키 입력" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] outline-none" />
+            <button onclick="collectFromFreeApi()" class="w-full py-2 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold active:scale-95 transition">
+              선택한 무드 10개 자동 수집 &amp; 금고 저장
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. 저장된 금고 리스트 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[14px] font-bold">내 보관함</h3>
+          <div class="flex gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+            <button onclick="setVaultFilter('all')" id="vf-all" class="px-2.5 py-1 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318]">전체</button>
+            <button onclick="setVaultFilter('night')" id="vf-night" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">야경</button>
+            <button onclick="setVaultFilter('dream')" id="vf-dream" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">드림</button>
+            <button onclick="setVaultFilter('neon')" id="vf-neon" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">네온</button>
+            <button onclick="setVaultFilter('pixel')" id="vf-pixel" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">픽셀</button>
+          </div>
+        </div>
+
+        <div id="vaultGrid" class="grid grid-cols-3 gap-2"></div>
+        <div id="vaultEmptyState" class="py-8 text-center text-[12px] text-neutral-400">
+          아직 저장된 짤이 없습니다.<br />위에서 <b>[감성 시그니처 12종 생성]</b> 또는 <b>[갤러리 일괄 추가]</b>를 눌러보세요.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
          [TAB 4] 커플 (COUPLE): 실시간 240×280 그림판 · 수신함 · 톡톡 · 디데이 · 할 일
          ===================================================================== -->
     <section id="tab-couple" class="hidden space-y-4">
 
-      <!-- 실시간 240x280 커플 그림판 (그리기 / 연인 수신함 전환) -->
+      <!-- 실시간 240x280 커플 캔버스 (그리기 / 연인 수신함 전환) -->
       <div class="bg-white dark:bg-[#14161C] rounded-[26px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <div class="flex items-center justify-between px-1">
           <div>
@@ -342,137 +464,6 @@
         </div>
       </div>
 
-      <!-- 1. 키링 내장 0KB 실시간 셰이더 4종 (릴스 레퍼런스 오마주) -->
-      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-[14px] font-bold">키링 내장 실시간 셰이더 (0KB)</h3>
-          <span class="text-[10px] font-semibold text-emerald-500">즉시 전환</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="selectBuiltinShader(0, '눈 내리는 픽셀 폭포')" class="p-3 rounded-2xl bg-gradient-to-br from-slate-800 to-sky-950 text-left text-white active:scale-95 transition">
-            <div class="text-[12px] font-bold">눈 내리는 픽셀 폭포</div>
-            <div class="text-[10px] text-sky-300 mt-0.5">도트 폭포 · 설화 나무</div>
-          </button>
-          <button onclick="selectBuiltinShader(1, '필름 야경 빗방울')" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-950 to-neutral-950 text-left text-white active:scale-95 transition">
-            <div class="text-[12px] font-bold">필름 야경 빗방울</div>
-            <div class="text-[10px] text-rose-300 mt-0.5">그린 필름 · 붉은 보케</div>
-          </button>
-          <button onclick="selectBuiltinShader(2, '다크 네온 글리치')" class="p-3 rounded-2xl bg-gradient-to-br from-blue-950 to-black text-left text-white active:scale-95 transition">
-            <div class="text-[12px] font-bold">다크 네온 글리치</div>
-            <div class="text-[10px] text-blue-300 mt-0.5">블루 도트 · 스캔라인</div>
-          </button>
-          <button onclick="selectBuiltinShader(3, '드림 노을 · EXIT')" class="p-3 rounded-2xl bg-gradient-to-br from-purple-950 via-rose-950 to-orange-950 text-left text-white active:scale-95 transition">
-            <div class="text-[12px] font-bold">드림 노을 · EXIT</div>
-            <div class="text-[10px] text-amber-300 mt-0.5">구름 노을 · 빛나는 문</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. 내 폰 갤러리 일괄 압축 추가 & 오프라인 시그니처 팩 생성 -->
-      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
-        <div>
-          <h3 class="text-[14px] font-bold">짤피드 추가 (자동 32색 RLE 압축)</h3>
-          <p class="text-[11px] text-neutral-400 mt-0.5">갤러리 동영상·움짤·감성 이미지를 여러 개 고르면 약 20KB 초경량 포맷으로 압축해 최대 1,000개까지 보관합니다.</p>
-        </div>
-
-        <input id="vaultFileInput" type="file" accept="video/*,image/*" multiple class="hidden" onchange="handleGalleryFilesImport(this.files)" />
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="document.getElementById('vaultFileInput').click()" class="py-2.5 px-3 rounded-xl bg-rose-500 text-white text-[12px] font-bold active:scale-95 transition">
-            갤러리 일괄 추가
-          </button>
-          <button onclick="generateStarterMoodPack()" class="py-2.5 px-3 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[12px] font-bold active:scale-95 transition">
-            감성 시그니처 12종 생성
-          </button>
-        </div>
-
-        <!-- 무료 Pexels / GIPHY API 대량 수집 패널 (접기/펼치기) -->
-        <details class="rounded-2xl bg-[#F6F6F4] dark:bg-[#1C1F27] p-3">
-          <summary class="text-[12px] font-bold cursor-pointer select-none">무료 API 감성 짤 자동 수집 (Pexels / GIPHY)</summary>
-          <div class="mt-3 space-y-2.5">
-            <div class="grid grid-cols-2 gap-2">
-              <select id="apiProviderSel" class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] font-semibold outline-none">
-                <option value="giphy">GIPHY GIF (추천)</option>
-                <option value="pexels">Pexels Video</option>
-              </select>
-              <select id="apiMoodTagSel" class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] font-semibold outline-none">
-                <option value="dark aesthetic night">필름 야경 · 다크</option>
-                <option value="dreamcore liminal sunset">드림코어 · 노을</option>
-                <option value="neon blue glitch">다크 네온 글리치</option>
-                <option value="lofi pixel waterfall rain">픽셀 폭포 · 로파이</option>
-              </select>
-            </div>
-            <input id="apiKeyInput" type="text" placeholder="무료 Pexels 또는 GIPHY API 키 입력" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14161C] text-[12px] outline-none" />
-            <button onclick="collectFromFreeApi()" class="w-full py-2 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold active:scale-95 transition">
-              선택한 무드 10개 자동 수집 &amp; 금고 저장
-            </button>
-          </div>
-        </details>
-      </div>
-
-      <!-- 3. 저장된 금고 리스트 (필터 + 3열 썸네일 그리드) -->
-      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-[14px] font-bold">내 보관함</h3>
-          <div class="flex gap-1 overflow-x-auto no-scrollbar text-[11px] font-semibold">
-            <button onclick="setVaultFilter('all')" id="vf-all" class="px-2.5 py-1 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318]">전체</button>
-            <button onclick="setVaultFilter('night')" id="vf-night" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">야경</button>
-            <button onclick="setVaultFilter('dream')" id="vf-dream" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">드림</button>
-            <button onclick="setVaultFilter('neon')" id="vf-neon" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">네온</button>
-            <button onclick="setVaultFilter('pixel')" id="vf-pixel" class="px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500">픽셀</button>
-          </div>
-        </div>
-
-        <div id="vaultGrid" class="grid grid-cols-3 gap-2">
-          <!-- 동적 렌더링 -->
-        </div>
-        <div id="vaultEmptyState" class="py-8 text-center text-[12px] text-neutral-400">
-          아직 저장된 짤이 없습니다.<br />위에서 <b>[감성 시그니처 12종 생성]</b> 또는 <b>[갤러리 일괄 추가]</b>를 눌러보세요.
-        </div>
-      </div>
-    </section>
-
-
-    <!-- =====================================================================
-         [TAB 4] 커플 (COUPLE): 실시간 240×280 그림판 · 톡톡 · 디데이 · 할 일
-         ===================================================================== -->
-    <section id="tab-couple" class="hidden space-y-4">
-
-      <!-- 실시간 240x280 커플 그림판 -->
-      <div class="bg-white dark:bg-[#14161C] rounded-[26px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <div>
-            <h2 class="text-[15px] font-bold">실시간 커플 그림판</h2>
-            <p id="sendTargetLabel" class="text-[11px] text-neutral-400">그리는 즉시 연인 키링에 전송됩니다</p>
-          </div>
-          <div class="flex gap-1.5">
-            <button onclick="clearCoupleCanvas()" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800">지우기</button>
-            <button onclick="saveCoupleCanvasRemote()" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500 text-white">키링 저장</button>
-          </div>
-        </div>
-
-        <div class="flex justify-center">
-          <div class="p-2.5 rounded-[34px] bg-[#1B1E26] border border-white/10 shadow-inner">
-            <canvas id="coupleCanvas" width="240" height="280" class="w-[220px] h-[256px] rounded-[26px] bg-black block touch-none cursor-crosshair"></canvas>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <div class="flex items-center gap-1.5">
-            <button onclick="setBrushColor('22E8FF')" class="w-6 h-6 rounded-full bg-[#22E8FF] border border-black/10"></button>
-            <button onclick="setBrushColor('FFFFFF')" class="w-6 h-6 rounded-full bg-white border border-neutral-300"></button>
-            <button onclick="setBrushColor('FB7185')" class="w-6 h-6 rounded-full bg-[#FB7185] border border-black/10"></button>
-            <button onclick="setBrushColor('FACC15')" class="w-6 h-6 rounded-full bg-[#FACC15] border border-black/10"></button>
-            <button onclick="setBrushColor('4ADE80')" class="w-6 h-6 rounded-full bg-[#4ADE80] border border-black/10"></button>
-            <button onclick="setBrushColor('C084FC')" class="w-6 h-6 rounded-full bg-[#C084FC] border border-black/10"></button>
-            <button onclick="setBrushColor('000000')" class="w-6 h-6 rounded-full bg-black border border-neutral-500" title="지우개"></button>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-neutral-400">
-            <span>굵기</span>
-            <input id="penSizeInput" type="range" min="1" max="10" value="4" oninput="penRadius=parseInt(this.value,10)" class="w-16 accent-rose-500" />
-          </div>
-        </div>
-      </div>
-
       <!-- 원터치 커플 상태 톡톡 6종 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
         <h3 class="text-[14px] font-bold">원터치 커플 톡톡</h3>
@@ -486,7 +477,7 @@
         </div>
       </div>
 
-      <!-- 디데이 & 만보기 & 오늘의 할 일 동기화 -->
+      <!-- 디데이 · 만보기 · 오늘의 할 일 동기화 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <h3 class="text-[14px] font-bold">디데이 · 만보기 · 오늘의 할 일</h3>
         <div class="grid grid-cols-2 gap-2">
@@ -499,21 +490,21 @@
             <input id="ddayLabelInput" type="text" maxlength="16" placeholder="우리 함께한 날" class="w-full px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] font-medium outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2 items-end">
           <div>
             <label class="block text-[11px] font-semibold text-neutral-400 mb-1">만보기 목표 걸음</label>
             <input id="stepGoalInput" type="number" min="500" max="50000" step="500" value="8000" class="w-full px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] font-medium outline-none" />
-        <div class="pt-2 border-t border-black/[0.04] dark:border-white/[0.05] space-y-2 text-[12px]">
-          <div class="flex items-center justify-between">
-            <span class="text-neutral-500">새 ESP32 보드 이전용 설정 백업</span>
-            <div class="flex items-center gap-3">
-              <button onclick="exportBackupCode()" class="font-bold underline">백업 복사</button>
-              <button onclick="toggleRestoreBox()" class="font-bold text-sky-500 underline">복원하기</button>
-            </div>
           </div>
-          <div id="backupRestoreBox" class="hidden pt-1 flex gap-2">
-            <input id="backupCodeInput" type="text" placeholder="복사해 둔 백업 JSON 코드 붙여넣기" class="flex-1 px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[11px] outline-none" />
-            <button onclick="importBackupCode()" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-[11px] font-bold shrink-0">적용</button>
+          <button onclick="syncTimeDdaySteps()" class="py-2 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold active:scale-95 transition">
+            시간·디데이 동기화
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-black/[0.04] dark:border-white/[0.05] space-y-2">
+          <label class="block text-[11px] font-semibold text-neutral-400">오늘의 할 일 (쉼표로 최대 4개 구분)</label>
+          <div class="flex gap-2">
+            <input id="todoListInput" type="text" placeholder="예: 물 마시기, 운동하기, 비타민 챙기기" class="flex-1 px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+            <button onclick="sendTodosToKeyring()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-[12px] font-bold shrink-0 active:scale-95 transition">전송</button>
           </div>
         </div>
       </div>
@@ -521,7 +512,7 @@
 
 
     <!-- =====================================================================
-         [TAB 5] 설정 (SETTINGS): 나침반 내비 · 블루투스 자동화 · VIP 알림 · 찾기
+         [TAB 5] 설정 (SETTINGS): 나침반 내비 · 버스 · 블루투스 자동화 · VIP 알림 · 백업
          ===================================================================== -->
     <section id="tab-settings" class="hidden space-y-4">
 
@@ -549,7 +540,22 @@
         </div>
       </div>
 
-      <!-- 2. 블루투스 기기 연결 시 자동 화면 전환 -->
+      <!-- 2. 출퇴근 버스 도착 알림 전송 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[14px] font-bold">출퇴근 버스 알림 전송</h3>
+          <span class="text-[10px] text-neutral-400">3분 전 자동 알림음</span>
+        </div>
+        <input id="busStopInput" type="text" placeholder="정류장명 (예: 강남역.역삼세무서)" class="w-full px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="bus1Num" type="text" placeholder="버스번호(146)" class="px-2.5 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+          <input id="bus1Min" type="number" min="0" max="99" placeholder="남은 분" class="px-2.5 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+          <input id="bus1Stops" type="number" min="0" max="40" placeholder="전 정거장" class="px-2.5 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+        </div>
+        <button onclick="syncBusNow()" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-[12px] font-bold active:scale-95 transition">버스 정보 키링 전송</button>
+      </div>
+
+      <!-- 3. 블루투스 기기 연결 시 자동 화면 전환 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-[14px] font-bold">블루투스 자동 화면 전환</h3>
@@ -577,10 +583,14 @@
               <option value="7">유튜브 뮤직</option>
             </select>
           </div>
+          <label class="flex items-center justify-between pt-1 cursor-pointer">
+            <span class="text-neutral-500 dark:text-neutral-300">연결 해제 시 로봇 눈 복귀</span>
+            <input id="chkBtDiscPet" type="checkbox" onchange="saveBtAutoRules()" class="accent-sky-500" />
+          </label>
         </div>
       </div>
 
-      <!-- 3. VIP 알림 권한 & 필터 -->
+      <!-- 4. VIP 알림 권한 & 필터 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-[14px] font-bold">VIP 카톡 · 전화 알림 연동</h3>
@@ -593,7 +603,7 @@
         </div>
       </div>
 
-      <!-- 4. 날씨 · 분실 보호 · 백업 -->
+      <!-- 5. 분실 보호 · 날씨 · 기기 백업 & 복원 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <h3 class="text-[14px] font-bold">분실 보호 · 날씨 · 기기 백업</h3>
         <div class="flex gap-2">
@@ -605,9 +615,18 @@
           <button onclick="ringKeychain(0)" class="py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[11px] font-semibold">사이렌 끄기</button>
           <button onclick="syncWeatherNow()" class="py-2 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold">날씨 동기화</button>
         </div>
-        <div class="pt-2 border-t border-black/[0.04] dark:border-white/[0.05] flex items-center justify-between text-[12px]">
-          <span class="text-neutral-500">새 ESP32 보드 이전용 설정 백업</span>
-          <button onclick="exportBackupCode()" class="font-bold underline">백업 코드 복사</button>
+        <div class="pt-2 border-t border-black/[0.04] dark:border-white/[0.05] space-y-2 text-[12px]">
+          <div class="flex items-center justify-between">
+            <span class="text-neutral-500">새 ESP32 보드 이전용 설정 백업</span>
+            <div class="flex items-center gap-3">
+              <button onclick="exportBackupCode()" class="font-bold underline">백업 복사</button>
+              <button onclick="toggleRestoreBox()" class="font-bold text-sky-500 underline">복원하기</button>
+            </div>
+          </div>
+          <div id="backupRestoreBox" class="hidden pt-1 flex gap-2">
+            <input id="backupCodeInput" type="text" placeholder="복사해 둔 백업 JSON 코드 붙여넣기" class="flex-1 px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[11px] outline-none" />
+            <button onclick="importBackupCode()" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-[11px] font-bold shrink-0">적용</button>
+          </div>
         </div>
       </div>
     </section>
@@ -689,9 +708,785 @@
 
   <script>
     // =========================================================================
+    // 1. 전역 상태 · 설정 · 토스트 · 탭 전환
+    // =========================================================================
+    const SERVICE_UUID   = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+    const DRAW_RX_UUID   = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+    const DRAW_TX_UUID   = '6e400004-b5a3-f393-e0a9-e50e24dcca9e';
+    const DEFAULT_BROKER = 'wss://broker.hivemq.com:8884/mqtt';
+    const isNativeApp    = typeof window.AndroidBridge !== 'undefined';
+
+    const cfg = {
+      room:        localStorage.getItem('rp_room') || 'duo-couple-2026',
+      role:        localStorage.getItem('rp_role') || 'A',
+      dday:        localStorage.getItem('rp_dday') || '2026-01-01',
+      dlabel:      localStorage.getItem('rp_dlabel') || '우리 함께한 날',
+      goal:        parseInt(localStorage.getItem('rp_goal') || '8000', 10),
+      todos:       localStorage.getItem('rp_todos') || '물 마시기, 스트레칭하기',
+      owner:       localStorage.getItem('rp_owner') || '',
+      vipKeywords: localStorage.getItem('rp_vip_kw') || '',
+      apiKey:      localStorage.getItem('rp_feed_apikey') || '',
+      busStop:     localStorage.getItem('rp_bstop') || '우리집 앞 정류장',
+      bus1Num:     localStorage.getItem('rp_b1n') || '146',
+      bus1Min:     localStorage.getItem('rp_b1m') || '5',
+      bus1Stops:   localStorage.getItem('rp_b1s') || '3'
+    };
+
+    let bleConnected = false, bleDevice = null, bleDrawRxChar = null, bleDrawTxChar = null;
+    const bleQueue = [];
+    let bleWriting = false;
+
+    let mqttClient = null, mqttConnected = false;
+    let gameBgmOn  = localStorage.getItem('rp_bgm') !== '0';
+    let keyringSfxOn = localStorage.getItem('rp_sfx') !== '0';
+    let isDrawerOpen = false;
+    let curTab = 'home';
+
+    let curLat = null, curLng = null, curLocLabel = '현재 GPS 위치';
+    let curHeading = 0, navDest = null, lastNavPushMs = 0;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+    }
+
+    function updateScreenClock() {
+      const now = new Date();
+      document.getElementById('screenClock').textContent =
+        String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+    updateScreenClock();
+    setInterval(updateScreenClock, 15000);
+
+    function switchTab(tabId) {
+      curTab = tabId;
+      ['home', 'directory', 'feed', 'couple', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabId);
+        const nav = document.getElementById('nav-' + t);
+        if (t === tabId) {
+          nav.className = 'flex flex-col items-center justify-center gap-1 text-[#111318] dark:text-white font-bold transition';
+        } else {
+          nav.className = 'flex flex-col items-center justify-center gap-1 text-neutral-400 font-medium transition';
+        }
+      });
+      if (isNativeApp) {
+        try { window.AndroidBridge.setCompassActive(tabId === 'settings' || navDest !== null); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategoryInDirectory(catId) {
+      closeKeyringDrawer();
+      switchTab('directory');
+      setTimeout(() => {
+        const el = document.getElementById('cat-' + catId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    // =========================================================================
+    // 2. 상시 로봇 눈 디스플레이 & 스와이프 5대 목차 서랍
+    // =========================================================================
+    function openKeyringDrawer() {
+      isDrawerOpen = true;
+      const d = document.getElementById('drawerView');
+      d.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+      document.getElementById('drawerToggleLabel').textContent = '눈 화면';
+    }
+    function closeKeyringDrawer() {
+      isDrawerOpen = false;
+      const d = document.getElementById('drawerView');
+      d.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+      document.getElementById('drawerToggleLabel').textContent = '목차 열기';
+    }
+    function toggleKeyringDrawer() {
+      if (isDrawerOpen) closeKeyringDrawer();
+      else openKeyringDrawer();
+    }
+
+    (function initScreenSwipe() {
+      const scr = document.getElementById('keyringScreen');
+      let sy = 0;
+      scr.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+      scr.addEventListener('touchend', e => {
+        const dy = e.changedTouches[0].clientY - sy;
+        if (dy < -36) openKeyringDrawer();
+        else if (dy > 36) closeKeyringDrawer();
+      }, { passive: true });
+    })();
+
+    // 자연스러운 눈 깜빡임
+    setInterval(() => {
+      if (isDrawerOpen) return;
+      const l = document.getElementById('leftEye'), r = document.getElementById('rightEye');
+      l.style.transform = 'scaleY(0.12)'; r.style.transform = 'scaleY(0.12)';
+      setTimeout(() => { l.style.transform = 'scaleY(1)'; r.style.transform = 'scaleY(1)'; }, 150);
+    }, 3600);
+
+    function triggerEyeReaction() {
+      const l = document.getElementById('leftEye'), r = document.getElementById('rightEye');
+      l.style.transform = 'scaleY(0.45) scaleX(1.18)'; r.style.transform = 'scaleY(0.45) scaleX(1.18)';
+      setTimeout(() => { l.style.transform = 'scale(1)'; r.style.transform = 'scale(1)'; }, 320);
+      sendBle('H');
+    }
+
+    function setEyeColor(idx, hex, name) {
+      ['leftEye', 'rightEye'].forEach(id => {
+        const el = document.getElementById(id);
+        el.style.backgroundColor = hex;
+        el.style.boxShadow = `0 0 28px ${hex}88`;
+      });
+      sendBle(`M:COL,${idx}`);
+      showToast(`눈 색상을 ${name}(으)로 변경했습니다`);
+    }
+
+    function launchKeyringApp(modeIdx, title) {
+      document.getElementById('activeModeTitle').textContent = title;
+      sendBle(`M:APP,${modeIdx}`);
+      showToast(`키링 화면 → ${title}`);
+    }
+
+    function updateAudioButtons() {
+      const bgmBtn = document.getElementById('bgmToggleBtn');
+      bgmBtn.textContent = gameBgmOn ? 'BGM ON' : 'BGM OFF';
+      bgmBtn.className = gameBgmOn
+        ? 'px-3 py-1.5 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[11px] font-bold active:scale-95 transition'
+        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition';
+
+      const sfxBtn = document.getElementById('sfxToggleBtn');
+      sfxBtn.textContent = keyringSfxOn ? '소리 ON' : '무음 OFF';
+      sfxBtn.className = keyringSfxOn
+        ? 'px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold active:scale-95 transition'
+        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition';
+    }
+
+    function toggleGameBgm() {
+      gameBgmOn = !gameBgmOn;
+      localStorage.setItem('rp_bgm', gameBgmOn ? '1' : '0');
+      updateAudioButtons();
+      sendBle(`M:BGM,${gameBgmOn ? 1 : 0}`);
+      showToast(gameBgmOn ? '게임 8비트 BGM을 켰습니다' : '게임 8비트 BGM을 껐습니다');
+    }
+
+    function toggleKeyringSfx() {
+      keyringSfxOn = !keyringSfxOn;
+      localStorage.setItem('rp_sfx', keyringSfxOn ? '1' : '0');
+      updateAudioButtons();
+      sendBle(`M:SND,${keyringSfxOn ? 1 : 0}`);
+      showToast(keyringSfxOn ? '키링 효과음을 켰습니다' : '키링을 무음 모드로 설정했습니다');
+    }
+
+    let brightTimer = null;
+    function updateBrightness(val) {
+      const v = parseInt(val, 10);
+      document.getElementById('brightnessVal').textContent = Math.round((v / 255) * 100) + '%';
+      clearTimeout(brightTimer);
+      brightTimer = setTimeout(() => sendBle(`M:BRT,${v}`), 85);
+    }
+
+    // =========================================================================
+    // 3. BLE 연결 (AndroidBridge 네이티브 + Web Bluetooth 폴백)
+    // =========================================================================
+    function updateBleStatusUI(connected, label) {
+      bleConnected = connected;
+      document.getElementById('bleDot').className = connected
+        ? 'w-2 h-2 rounded-full bg-emerald-400'
+        : 'w-2 h-2 rounded-full bg-amber-400';
+      document.getElementById('bleStatusText').textContent = label || (connected ? '연결됨' : '키링 연결');
+    }
+
+    function sendBle(cmd) {
+      if (!bleConnected || !cmd) return;
+      if (isNativeApp) {
+        try { window.AndroidBridge.sendBle(cmd); } catch (_) {}
+        return;
+      }
+      if (!bleDrawRxChar) return;
+      bleQueue.push(cmd);
+      drainBleQueue();
+    }
+
+    async function drainBleQueue() {
+      if (bleWriting || bleQueue.length === 0 || !bleDrawRxChar) return;
+      bleWriting = true;
+      const enc = new TextEncoder();
+      while (bleQueue.length > 0 && bleConnected && bleDrawRxChar) {
+        const msg = bleQueue.shift();
+        try {
+          const data = enc.encode(msg);
+          if (bleDrawRxChar.properties.writeWithoutResponse) await bleDrawRxChar.writeValueWithoutResponse(data);
+          else await bleDrawRxChar.writeValue(data);
+          await new Promise(r => setTimeout(r, 24));
+        } catch (_) { break; }
+      }
+      bleWriting = false;
+    }
+
+    async function toggleBleConnection() {
+      if (isNativeApp) {
+        if (bleConnected) window.AndroidBridge.disconnectNow();
+        else window.AndroidBridge.connectNow();
+        return;
+      }
+      if (bleConnected) {
+        if (bleDevice && bleDevice.gatt.connected) bleDevice.gatt.disconnect();
+        updateBleStatusUI(false, '키링 연결');
+        return;
+      }
+      if (!navigator.bluetooth) { showToast('안드로이드 앱 또는 크롬/Bluefy에서 연결해 주세요'); return; }
+      try {
+        updateBleStatusUI(false, '찾는 중...');
+        bleDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ namePrefix: 'RoboPet' }],
+          optionalServices: [SERVICE_UUID]
+        });
+        bleDevice.addEventListener('gattserverdisconnected', () => {
+          bleDrawRxChar = null; bleDrawTxChar = null;
+          window.onNativeBleDisconnected(false);
+        });
+        const srv = await bleDevice.gatt.connect();
+        const svc = await srv.getPrimaryService(SERVICE_UUID);
+        bleDrawRxChar = await svc.getCharacteristic(DRAW_RX_UUID);
+        try {
+          bleDrawTxChar = await svc.getCharacteristic(DRAW_TX_UUID);
+          await bleDrawTxChar.startNotifications();
+          bleDrawTxChar.addEventListener('characteristicvaluechanged', ev => {
+            handleKeychainNotify(new TextDecoder().decode(ev.target.value).trim());
+          });
+        } catch (_) {}
+        window.onNativeBleConnected(bleDevice.name || 'RoboPet');
+      } catch (_) {
+        updateBleStatusUI(false, '키링 연결');
+      }
+    }
+
+    function handleKeychainNotify(text) {
+      if (!text) return;
+      if (text.startsWith('K:')) {
+        const parts = text.slice(2).split(',');
+        const bat = parseInt(parts[0], 10);
+        if (!Number.isNaN(bat)) document.getElementById('keyringBatBadge').textContent = `키링 ${bat}%`;
+      } else if (text === 'P:RING') {
+        triggerPhoneFinderAlarm('키링이 휴대폰을 찾고 있습니다');
+      } else if (text === 'REQ:W') {
+        syncWeatherNow(true);
+      } else if (text === 'REQ:B') {
+        syncBusNow(true);
+      } else if (text === 'REQ:O') {
+        sendTodosToKeyring(true);
+      } else if (text === 'REQ:V') {
+        pushNavToKeyring(true);
+      } else if (text === 'REQ:FEED') {
+        pushRandomFeedToKeyring(true);
+      } else if (text.startsWith('O_DONE:')) {
+        showToast('키링에서 할 일 체크가 변경되었습니다');
+      } else if (mqttClient && mqttConnected) {
+        mqttClient.publish(getPartnerTopic(), text, { qos: 0 });
+      }
+    }
+
+    // 네이티브 브릿지 콜백 등록
+    window.onNativeReady = (autoConn, connected) => {
+      document.getElementById('chkAutoConnect').checked = !!autoConn;
+      if (connected) window.onNativeBleConnected('RoboPet');
+    };
+    window.onNativeBleScanning = () => updateBleStatusUI(false, '탐색 중...');
+    window.onNativeBleConnected = () => {
+      updateBleStatusUI(true, '연결됨');
+      const now = new Date();
+      sendBle(`T:${now.getFullYear()},${now.getMonth()+1},${now.getDate()},${now.getHours()},${now.getMinutes()},${now.getSeconds()}`);
+      syncWeatherNow(true);
+      showToast('키링과 블루투스 연결 완료');
+    };
+    window.onNativeBleDisconnected = () => updateBleStatusUI(false, '키링 연결');
+    window.onNativeBleData = msg => handleKeychainNotify((msg || '').trim());
+    window.onNativeBatteryUpdate = (pct, chg) => {
+      document.getElementById('phoneBatDisplay').textContent = `PHONE ${pct}%${chg ? ' CHG' : ''}`;
+    };
+    window.onNativeHeadingUpdate = deg => {
+      curHeading = deg;
+      const dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+      const dStr = dirs[Math.round(deg / 45) % 8];
+      document.getElementById('compassBadge').textContent = `${dStr} ${deg}°`;
+      if (bleConnected && navDest && Date.now() - lastNavPushMs > 600) {
+        lastNavPushMs = Date.now();
+        pushNavToKeyring(true);
+      }
+    };
+    window.onNativeBtConfig = (on, aud, car, retPet) => {
+      document.getElementById('chkBtAutoOn').checked = !!on;
+      document.getElementById('btAudioModeSel').value = String(aud);
+      document.getElementById('btCarModeSel').value = String(car);
+      document.getElementById('chkBtDiscPet').checked = !!retPet;
+    };
+    window.onNativeBtAutoEvent = (name, kind, mode, label) => showToast(label);
+    window.onNativeVipNotif = text => showToast(`VIP 알림 전송: ${text}`);
+
+    function triggerPhoneFinderAlarm(title) {
+      document.getElementById('alarmTitle').textContent = title || '키링이 휴대폰을 찾고 있습니다';
+      document.getElementById('phoneAlarmModal').classList.remove('hidden');
+      if (isNativeApp) try { window.AndroidBridge.triggerAlarm(); } catch (_) {}
+    }
+    function stopPhoneFinderAlarm() {
+      document.getElementById('phoneAlarmModal').classList.add('hidden');
+      if (isNativeApp) try { window.AndroidBridge.stopAlarm(); } catch (_) {}
+    }
+
+    // =========================================================================
+    // 4. 1,000+ 감성 짤피드 금고 (IndexedDB + 32색 RLE 압축 + BLE 청크 전송)
+    // =========================================================================
+    const VAULT_DB_NAME = 'DuoRingFeedVault';
+    const VAULT_STORE   = 'clips';
+    let vaultDb = null;
+    let vaultClips = [];
+    let curVaultFilter = 'all';
+    let feedBusy = false;
+
+    function openVaultDb() {
+      return new Promise(resolve => {
+        if (!window.indexedDB) { resolve(null); return; }
+        const req = indexedDB.open(VAULT_DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VAULT_STORE)) {
+            db.createObjectStore(VAULT_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = e => { vaultDb = e.target.result; resolve(vaultDb); };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function loadVaultClips() {
+      return new Promise(resolve => {
+        if (!vaultDb) { vaultClips = []; renderVaultGrid(); resolve([]); return; }
+        const tx = vaultDb.transaction(VAULT_STORE, 'readonly');
+        const req = tx.objectStore(VAULT_STORE).getAll();
+        req.onsuccess = () => {
+          vaultClips = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderVaultGrid();
+          resolve(vaultClips);
+        };
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    function saveClipToDb(clip) {
+      return new Promise(resolve => {
+        if (!vaultDb) { resolve(false); return; }
+        const tx = vaultDb.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).put(clip);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    async function deleteVaultClip(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (!vaultDb) return;
+      await new Promise(res => {
+        const tx = vaultDb.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).delete(id);
+        tx.oncomplete = res; tx.onerror = res;
+      });
+      await loadVaultClips();
+      showToast('보관함에서 삭제했습니다');
+    }
+
+    async function clearAllVaultClips() {
+      if (!vaultDb || vaultClips.length === 0) { showToast('이미 비어 있습니다'); return; }
+      await new Promise(res => {
+        const tx = vaultDb.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).clear();
+        tx.oncomplete = res; tx.onerror = res;
+      });
+      await loadVaultClips();
+      showToast('짤피드 금고를 비웠습니다');
+    }
+
+    function setVaultFilter(tag) {
+      curVaultFilter = tag;
+      ['all', 'night', 'dream', 'neon', 'pixel'].forEach(t => {
+        const btn = document.getElementById('vf-' + t);
+        btn.className = (t === tag)
+          ? 'px-2.5 py-1 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318]'
+          : 'px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500';
+      });
+      renderVaultGrid();
+    }
+
+    function renderVaultGrid() {
+      document.getElementById('vaultCountBadge').textContent = `${vaultClips.length} / 1,000`;
+      document.getElementById('homeFeedCountHint').textContent =
+        vaultClips.length > 0 ? `금고 ${vaultClips.length}종 중 무작위 전송` : '내장 4대 셰이더 무작위 전환';
+
+      const list = curVaultFilter === 'all' ? vaultClips : vaultClips.filter(c => c.mood === curVaultFilter);
+      const grid = document.getElementById('vaultGrid');
+      const empty = document.getElementById('vaultEmptyState');
+      grid.innerHTML = '';
+      empty.classList.toggle('hidden', list.length > 0);
+
+      list.slice(0, 60).forEach(clip => {
+        const card = document.createElement('div');
+        card.className = 'relative rounded-2xl overflow-hidden bg-black aspect-[6/7] cursor-pointer border border-black/10 dark:border-white/10 active:scale-95 transition';
+        card.onclick = () => pushClipToKeyring(clip);
+        card.innerHTML = `
+          <img src="${clip.thumb}" class="w-full h-full object-cover" alt="" />
+          <button onclick="deleteVaultClip('${clip.id}', event)" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] font-bold">✕</button>
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1.5">
+            <div class="text-[10px] font-bold text-white truncate">${clip.title}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 32색 균일 양자화 + RLE 압축 (RPF2)
+    function encodeFramesToRpf2(frameRgbaList, w, h, fps) {
+      // 32색 적응형 빈도수 팔레트 추출 (4-bit 버킷 집계)
+      const hist = new Map();
+      for (const rgba of frameRgbaList) {
+        for (let i = 0; i < rgba.length; i += 8) {
+          const r = rgba[i] >> 4, g = rgba[i+1] >> 4, b = rgba[i+2] >> 4;
+          const k = (r << 8) | (g << 4) | b;
+          hist.set(k, (hist.get(k) || 0) + 1);
+        }
+      }
+      const top = [...hist.entries()].sort((a, b) => b[1] - a[1]).slice(0, 32).map(e => e[0]);
+      while (top.length < 32) top.push(0);
+
+      const palRgb = top.map(k => [((k >> 8) & 0xF) * 17, ((k >> 4) & 0xF) * 17, (k & 0xF) * 17]);
+      const palBytes = new Uint8Array(64);
+      for (let i = 0; i < 32; i++) {
+        const [r, g, b] = palRgb[i];
+        const c565 = ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
+        palBytes[i * 2] = c565 & 0xFF;
+        palBytes[i * 2 + 1] = (c565 >> 8) & 0xFF;
+      }
+
+      const idxCache = new Int8Array(4096).fill(-1);
+      const mapColor = (r, g, b) => {
+        const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+        if (idxCache[key] >= 0) return idxCache[key];
+        let best = 0, bestD = 1e9;
+        for (let i = 0; i < 32; i++) {
+          const dr = r - palRgb[i][0], dg = g - palRgb[i][1], db = b - palRgb[i][2];
+          const d = dr * dr + dg * dg + db * db;
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        idxCache[key] = best;
+        return best;
+      };
+
+      const rle = [];
+      for (const rgba of frameRgbaList) {
+        const pxCnt = w * h;
+        let i = 0;
+        while (i < pxCnt) {
+          const c = mapColor(rgba[i*4], rgba[i*4+1], rgba[i*4+2]);
+          let run = 1;
+          while (i + run < pxCnt && run < 129 &&
+                 mapColor(rgba[(i+run)*4], rgba[(i+run)*4+1], rgba[(i+run)*4+2]) === c) {
+            run++;
+          }
+          if (run >= 2) { rle.push(0x80 | (run - 2)); rle.push(c); }
+          else { rle.push(c); }
+          i += run;
+        }
+      }
+
+      const toB64 = u8 => {
+        let bin = '';
+        for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+        return btoa(bin);
+      };
+
+      const rleU8 = new Uint8Array(rle);
+      return { w, h, frames: frameRgbaList.length, fps, palB64: toB64(palBytes), rleU8 };
+    }
+
+    function bytesToB64(u8, start, end) {
+      let bin = '';
+      for (let i = start; i < end; i++) bin += String.fromCharCode(u8[i]);
+      return btoa(bin);
+    }
+
+    async function pushClipToKeyring(clip, silent) {
+      if (!bleConnected) {
+        if (!silent) showToast('먼저 키링을 블루투스로 연결해 주세요');
+        return;
+      }
+      if (feedBusy) { if (!silent) showToast('이전 짤을 전송 중입니다...'); return; }
+      feedBusy = true;
+
+      const wrap = document.getElementById('feedTransferWrap');
+      const bar  = document.getElementById('feedTransferBar');
+      const pctEl = document.getElementById('feedTransferPct');
+      const lbl  = document.getElementById('feedTransferLabel');
+      wrap.classList.remove('hidden');
+      lbl.textContent = `전송 중: ${clip.title}`;
+
+      try {
+        const rleU8 = clip.rleU8 instanceof Uint8Array ? clip.rleU8 : new Uint8Array(clip.rleU8);
+        const safeTitle = (clip.title || '감성 짤').replace(/,/g, ' ').slice(0, 16);
+        sendBle(`Z:START,${clip.w},${clip.h},${clip.frames},${clip.fps},${safeTitle}`);
+        await new Promise(r => setTimeout(r, 60));
+        sendBle(`Z:PAL,${clip.palB64}`);
+        await new Promise(r => setTimeout(r, 50));
+
+        const CHUNK = 126; // Base64 168 chars + 4 = 172 bytes (MTU 250 안전)
+        const total = rleU8.length;
+        for (let off = 0; off < total; off += CHUNK) {
+          const end = Math.min(total, off + CHUNK);
+          sendBle('Z:D,' + bytesToB64(rleU8, off, end));
+          const p = Math.round((end / total) * 100);
+          bar.style.width = p + '%';
+          pctEl.textContent = p + '%';
+          await new Promise(r => setTimeout(r, 28));
+        }
+        sendBle('Z:END');
+        document.getElementById('activeModeTitle').textContent = `짤피드 · ${clip.title}`;
+        if (!silent) showToast(`전송 완료: ${clip.title}`);
+      } finally {
+        feedBusy = false;
+        setTimeout(() => wrap.classList.add('hidden'), 1200);
+      }
+    }
+
+    let lastShaderRand = 0;
+    function pushRandomFeedToKeyring(silent) {
+      if (vaultClips.length > 0) {
+        const pick = vaultClips[Math.floor(Math.random() * vaultClips.length)];
+        pushClipToKeyring(pick, silent);
+      } else {
+        lastShaderRand = (lastShaderRand + 1) % 4;
+        const names = ['눈 내리는 픽셀 폭포', '필름 야경 빗방울', '다크 네온 글리치', '드림 노을 · EXIT'];
+        selectBuiltinShader(lastShaderRand, names[lastShaderRand]);
+      }
+    }
+
+    function selectBuiltinShader(idx, name) {
+      document.getElementById('activeModeTitle').textContent = name;
+      sendBle(`M:FEED,${idx}`);
+      showToast(`감성 셰이더 → ${name}`);
+    }
+
+    // 갤러리 동영상 / 이미지 일괄 압축 저장
+    async function handleGalleryFilesImport(files) {
+      if (!files || files.length === 0) return;
+      const W = 60, H = 70;
+      const off = document.createElement('canvas'); off.width = W; off.height = H;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      let added = 0;
+
+      showToast(`${files.length}개 파일 압축 중...`);
+      for (const file of Array.from(files)) {
+        if (vaultClips.length + added >= 1000) break;
+        try {
+          const frames = [];
+          let fps = 8;
+          if (file.type.startsWith('video/')) {
+            const vid = document.createElement('video');
+            vid.muted = true; vid.playsInline = true;
+            vid.src = URL.createObjectURL(file);
+            await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
+            const nFrames = 12;
+            const dur = Math.min(3.0, vid.duration || 2.0);
+            fps = Math.max(4, Math.min(10, Math.round(nFrames / dur)));
+            for (let f = 0; f < nFrames; f++) {
+              vid.currentTime = Math.min(Math.max(0, vid.duration - 0.05), (dur * f) / nFrames);
+              await new Promise(res => { vid.onseeked = res; });
+              const sc = Math.max(W / vid.videoWidth, H / vid.videoHeight);
+              const dw = vid.videoWidth * sc, dh = vid.videoHeight * sc;
+              octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H);
+              octx.drawImage(vid, (W - dw) / 2, (H - dh) / 2, dw, dh);
+              frames.push(new Uint8ClampedArray(octx.getImageData(0, 0, W, H).data));
+            }
+          } else {
+            const img = new Image();
+            img.src = URL.createObjectURL(file);
+            await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+            const sc = Math.max(W / img.width, H / img.height);
+            const dw = img.width * sc, dh = img.height * sc;
+            octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H);
+            octx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            frames.push(new Uint8ClampedArray(octx.getImageData(0, 0, W, H).data));
+            fps = 4;
+          }
+          const thumb = off.toDataURL('image/jpeg', 0.72);
+          const enc = encodeFramesToRpf2(frames, W, H, fps);
+          const cleanName = file.name.replace(/\.[^.]+$/, '').slice(0, 14) || '내 짤';
+          await saveClipToDb({
+            id: 'gal_' + Date.now() + '_' + added,
+            title: cleanName,
+            mood: 'night',
+            thumb,
+            ...enc,
+            createdAt: Date.now() + added
+          });
+          added++;
+        } catch (_) {}
+      }
+      document.getElementById('vaultFileInput').value = '';
+      await loadVaultClips();
+      showToast(`${added}개 짤을 금고에 저장했습니다`);
+    }
+
+    // 오프라인 감성 시그니처 12종 프로시저럴 생성기
+    async function generateStarterMoodPack() {
+      const W = 60, H = 70;
+      const off = document.createElement('canvas'); off.width = W; off.height = H;
+      const ctx = off.getContext('2d', { willReadFrequently: true });
+
+      const presets = [
+        { title: '그린 필름 야경',   mood: 'night', bg: ['#040d0a', '#0c241b'], acc: '#ef4444', type: 'bokeh' },
+        { title: '새벽 비 차창',     mood: 'night', bg: ['#050b12', '#10212b'], acc: '#38bdf8', type: 'rain'  },
+        { title: '미드나잇 타워',    mood: 'night', bg: ['#06080f', '#151c2e'], acc: '#f87171', type: 'city'  },
+        { title: '구름 속 노을',     mood: 'dream', bg: ['#1a1033', '#ea580c'], acc: '#fde047', type: 'sun'   },
+        { title: '밤 꽃밭 EXIT',    mood: 'dream', bg: ['#0c1c38', '#172554'], acc: '#4ade80', type: 'door'  },
+        { title: '안개 낀 들판',     mood: 'dream', bg: ['#0b0d0e', '#2d3538'], acc: '#cbd5e1', type: 'mist'  },
+        { title: '코발트 도트 빔',   mood: 'neon',  bg: ['#02030a', '#0c1b4d'], acc: '#3b82f6', type: 'dots'  },
+        { title: '네온 글리치 파동', mood: 'neon',  bg: ['#050214', '#2e1065'], acc: '#22d3ee', type: 'glitch'},
+        { title: '핑크 사이버 웨이브',mood: 'neon', bg: ['#0f0518', '#4c1d95'], acc: '#f472b6', type: 'wave'  },
+        { title: '설원 픽셀 폭포',   mood: 'pixel', bg: ['#1e3a5f', '#60a5fa'], acc: '#f8fafc', type: 'fall'  },
+        { title: '로파이 별똥별',    mood: 'pixel', bg: ['#090d24', '#1e1b4b'], acc: '#fef08a', type: 'star'  },
+        { title: '핑크 달빛 바다',   mood: 'pixel', bg: ['#1c1030', '#9d174d'], acc: '#fbcfe8', type: 'moon'  }
+      ];
+
+      showToast('감성 시그니처 12종 생성 중...');
+      for (let p = 0; p < presets.length; p++) {
+        const pr = presets[p];
+        const frames = [];
+        for (let f = 0; f < 10; f++) {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, pr.bg[0]); g.addColorStop(1, pr.bg[1]);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = pr.acc;
+
+          if (pr.type === 'bokeh' || pr.type === 'mist') {
+            for (let k = 0; k < 6; k++) {
+              ctx.globalAlpha = 0.45 + 0.35 * Math.sin(f * 0.6 + k);
+              ctx.beginPath();
+              ctx.arc(10 + k * 9, 24 + ((k * 11 + f * 2) % 36), 4 + (k % 3) * 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          } else if (pr.type === 'rain' || pr.type === 'fall') {
+            for (let k = 0; k < 12; k++) {
+              const rx = (k * 7 + f * 2) % W;
+              const ry = (k * 9 + f * 7) % H;
+              ctx.fillRect(rx, ry, 2, 7);
+            }
+          } else if (pr.type === 'door') {
+            ctx.fillStyle = '#e0f2fe'; ctx.fillRect(22, 20, 16, 30);
+            ctx.fillStyle = '#0c4a6e'; ctx.fillRect(22, 20, 10 + (f % 3), 30);
+            ctx.fillStyle = '#4ade80'; ctx.fillRect(24, 14, 12, 4);
+          } else if (pr.type === 'sun' || pr.type === 'moon') {
+            ctx.beginPath();
+            ctx.arc(30, 30 + Math.sin(f * 0.6) * 2, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#070912'; ctx.fillRect(0, 44, W, 26);
+          } else {
+            for (let y = 6; y < H; y += 8) {
+              for (let x = 6; x < W; x += 8) {
+                if (Math.sin(x * 0.3 + y * 0.2 + f * 0.7) > 0.35) ctx.fillRect(x, y, 3, 3);
+              }
+            }
+          }
+          frames.push(new Uint8ClampedArray(ctx.getImageData(0, 0, W, H).data));
+        }
+        const thumb = off.toDataURL('image/jpeg', 0.8);
+        const enc = encodeFramesToRpf2(frames, W, H, 8);
+        await saveClipToDb({
+          id: 'starter_' + p,
+          title: pr.title,
+          mood: pr.mood,
+          thumb,
+          ...enc,
+          createdAt: Date.now() + p
+        });
+      }
+      await loadVaultClips();
+      showToast('감성 시그니처 12종을 금고에 담았습니다');
+    }
+
+    async function collectFromFreeApi() {
+      const prov = document.getElementById('apiProviderSel').value;
+      const query = document.getElementById('apiMoodTagSel').value;
+      const key = document.getElementById('apiKeyInput').value.trim();
+      if (!key) { showToast('무료 API 키를 먼저 입력해 주세요'); return; }
+      localStorage.setItem('rp_feed_apikey', key);
+
+      const moodMap = {
+        'dark aesthetic night': 'night',
+        'dreamcore liminal sunset': 'dream',
+        'neon blue glitch': 'neon',
+        'lofi pixel waterfall rain': 'pixel'
+      };
+      const mood = moodMap[query] || 'night';
+      showToast('무료 API에서 감성 짤 수집 중...');
+
+      try {
+        const urls = [];
+        if (prov === 'giphy') {
+          const r = await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&limit=10&rating=g`);
+          const j = await r.json();
+          (j.data || []).forEach(it => {
+            const u = it.images?.fixed_width_small_still?.url || it.images?.downsized_still?.url;
+            if (u) urls.push({ url: u, title: (it.title || '감성 짤').slice(0, 14) });
+          });
+        } else {
+          const r = await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&per_page=10`, {
+            headers: { Authorization: key }
+          });
+          const j = await r.json();
+          (j.videos || []).forEach((v, idx) => {
+            if (v.image) urls.push({ url: v.image, title: `Pexels #${idx + 1}` });
+          });
+        }
+
+        const W = 60, H = 70;
+        const off = document.createElement('canvas'); off.width = W; off.height = H;
+        const ctx = off.getContext('2d', { willReadFrequently: true });
+        let saved = 0;
+
+        for (const item of urls) {
+          try {
+            const img = new Image(); img.crossOrigin = 'anonymous';
+            img.src = item.url;
+            await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+            const sc = Math.max(W / img.width, H / img.height);
+            const dw = img.width * sc, dh = img.height * sc;
+            ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+            ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            const frame = new Uint8ClampedArray(ctx.getImageData(0, 0, W, H).data);
+            const enc = encodeFramesToRpf2([frame], W, H, 4);
+            await saveClipToDb({
+              id: 'api_' + Date.now() + '_' + saved,
+              title: item.title,
+              mood,
+              thumb: off.toDataURL('image/jpeg', 0.75),
+              ...enc,
+              createdAt: Date.now() + saved
+            });
+            saved++;
+          } catch (_) {}
+        }
+        await loadVaultClips();
+        showToast(`API에서 ${saved}개 짤을 수집해 저장했습니다`);
+      } catch (_) {
+        showToast('API 키 또는 네트워크 상태를 확인해 주세요');
+      }
+    }
+
+    // =========================================================================
     // 5. 커플 MQTT · 실시간 240×280 그림판 · 수신함 · 톡톡 · 디데이 · 할 일
     // =========================================================================
-    const QUICK_TALK_LABELS = ['💕 보고싶어!', '🏃 퇴근 중!', '🍔 밥 먹자!', '❤️ 사랑해!', '📞 전화해줘!', '🌙 잘 자요!'];
+    const QUICK_TALK_LABELS = ['보고싶어!', '퇴근 중!', '밥 먹자!', '사랑해!', '전화해줘!', '잘 자요!'];
     const rCanvas = document.getElementById('recvCoupleCanvas');
     const rCtx = rCanvas.getContext('2d');
     rCtx.fillStyle = '#000'; rCtx.fillRect(0, 0, 240, 280);
@@ -736,11 +1531,11 @@
         badge.textContent = '연인이 그림을 저장했습니다';
         showToast('연인이 그림을 키링에 저장했습니다');
       } else if (cmd === 'H') {
-        badge.textContent = '💓 연인이 하트 콕 찌르기를 보냈습니다';
+        badge.textContent = '연인이 하트 콕 찌르기를 보냈습니다';
         showToast('연인이 하트 콕 찌르기를 보냈습니다');
       } else if (cmd.startsWith('Q:')) {
         const idx = Math.max(0, Math.min(5, parseInt(cmd.slice(2), 10) || 0));
-        badge.textContent = `💌 ${QUICK_TALK_LABELS[idx]}`;
+        badge.textContent = `연인 톡톡: ${QUICK_TALK_LABELS[idx]}`;
         showToast(`연인 톡톡: ${QUICK_TALK_LABELS[idx]}`);
       } else if (cmd.startsWith('D:')) {
         receivedStrokeLog.push(cmd);
@@ -754,7 +1549,7 @@
             if (n.length === 4 && n.every(v => !Number.isNaN(v))) drawSegOn(rCtx, n[0], n[1], n[2], n[3], hex, rad);
           });
         }
-        badge.textContent = '🎨 실시간 그림 수신 중';
+        badge.textContent = '실시간 그림 수신 중';
         if (document.getElementById('coupleRecvWrap').classList.contains('hidden')) {
           document.getElementById('recvUnreadDot').classList.remove('hidden');
         }
@@ -816,12 +1611,6 @@
         Math.max(0, Math.min(279, Math.round((e.clientY - r.top) * 280 / r.height)))
       ];
     }
-    function drawSeg(x0, y0, x1, y1, hex, rad) {
-      cCtx.strokeStyle = '#' + hex; cCtx.fillStyle = '#' + hex;
-      cCtx.lineWidth = rad * 2; cCtx.lineCap = 'round';
-      cCtx.beginPath(); cCtx.moveTo(x0, y0); cCtx.lineTo(x1, y1); cCtx.stroke();
-      cCtx.beginPath(); cCtx.arc(x1, y1, rad, 0, Math.PI * 2); cCtx.fill();
-    }
     function flushStrokes() {
       clearTimeout(batchTimer); batchTimer = null;
       while (strokeBatch.length > 0) {
@@ -829,8 +1618,7 @@
         while (strokeBatch.length > 0 && segs.length < 7 && strokeBatch[0].col === first.col && strokeBatch[0].rad === first.rad) {
           segs.push(strokeBatch.shift().seg);
         }
-        const pkt = `D:${first.col},${first.rad},${segs.join(';')}`;
-        publishCoupleCmd(pkt);
+        publishCoupleCmd(`D:${first.col},${first.rad},${segs.join(';')}`);
       }
     }
     function queueStroke(x0, y0, x1, y1) {
@@ -839,16 +1627,16 @@
       else if (!batchTimer) batchTimer = setTimeout(flushStrokes, 45);
     }
 
-    cCanvas.addEventListener('pointerdown', (e) => {
+    cCanvas.addEventListener('pointerdown', e => {
       e.preventDefault(); cCanvas.setPointerCapture(e.pointerId);
       isDrawing = true; [lx, ly] = getCanvasPt(e);
-      drawSeg(lx, ly, lx, ly, curBrushHex, penRadius); queueStroke(lx, ly, lx, ly);
+      drawSegOn(cCtx, lx, ly, lx, ly, curBrushHex, penRadius); queueStroke(lx, ly, lx, ly);
     });
-    cCanvas.addEventListener('pointermove', (e) => {
+    cCanvas.addEventListener('pointermove', e => {
       if (!isDrawing) return; e.preventDefault();
       const [nx, ny] = getCanvasPt(e);
       if (Math.hypot(nx - lx, ny - ly) < 2) return;
-      drawSeg(lx, ly, nx, ny, curBrushHex, penRadius); queueStroke(lx, ly, nx, ny);
+      drawSegOn(cCtx, lx, ly, nx, ny, curBrushHex, penRadius); queueStroke(lx, ly, nx, ny);
       lx = nx; ly = ny;
     });
     cCanvas.addEventListener('pointerup', () => { isDrawing = false; flushStrokes(); });
@@ -870,6 +1658,7 @@
       const ds = document.getElementById('ddayDateInput').value || '2026-01-01';
       const lbl = (document.getElementById('ddayLabelInput').value.trim() || '우리 함께한 날').replace(/,/g, ' ');
       const goal = Math.max(500, Math.min(50000, parseInt(document.getElementById('stepGoalInput').value, 10) || 8000));
+      cfg.dday = ds; cfg.dlabel = lbl; cfg.goal = goal;
       localStorage.setItem('rp_dday', ds); localStorage.setItem('rp_dlabel', lbl); localStorage.setItem('rp_goal', String(goal));
       const [y, m, d] = ds.split('-').map(Number);
       const now = new Date();
@@ -882,6 +1671,7 @@
 
     function sendTodosToKeyring(silent) {
       const raw = document.getElementById('todoListInput').value.trim();
+      cfg.todos = raw;
       localStorage.setItem('rp_todos', raw);
       const items = raw.split(',').map(s => s.trim().replace(/\|/g, ' ')).filter(Boolean).slice(0, 4);
       if (items.length === 0) { if (!silent) showToast('할 일을 입력해 주세요'); return; }
@@ -890,7 +1680,7 @@
     }
 
     // =========================================================================
-    // 6. 나침반·대중교통 길찾기 · 블루투스 자동화 · VIP 알림 · 날씨 · 백업
+    // 6. 나침반·대중교통 길찾기 · 버스 · 블루투스 자동화 · VIP 알림 · 날씨 · 백업
     // =========================================================================
     function startGpsOnce() {
       if (!navigator.geolocation) return;
@@ -928,6 +1718,7 @@
         const arr = await res.json();
         if (!arr || arr.length === 0) { showToast('목적지를 찾지 못했습니다'); return; }
         navDest = { name: q, lat: parseFloat(arr[0].lat), lng: parseFloat(arr[0].lon) };
+        if (isNativeApp) try { window.AndroidBridge.setCompassActive(true); } catch (_) {}
         pushNavToKeyring();
       } catch (_) {
         showToast('검색 네트워크 오류');
@@ -944,14 +1735,13 @@
         step = dist >= 1000 ? `직선 ${(dist/1000).toFixed(1)}km · 화살표 방향` : `남은 ${dist}m · 화살표 방향`;
       }
       sendBle(`V:${curHeading},${brg},${dist},${destName}|${step}|${transit}|${curLocLabel.replace(/[|,]/g, ' ')}`);
-      if (!silent) {
-        launchKeyringApp(19, '나침반 · 대중교통 내비');
-      }
+      if (!silent) launchKeyringApp(19, '나침반 · 대중교통 내비');
     }
 
     function clearNavRoute() {
       navDest = null;
       sendBle('V_CLR');
+      if (isNativeApp && curTab !== 'settings') try { window.AndroidBridge.setCompassActive(false); } catch (_) {}
       showToast('길찾기 경로를 종료했습니다');
     }
 
@@ -960,11 +1750,25 @@
       window.open(`https://m.map.naver.com/search2/search.naver?query=${q}`, '_blank');
     }
 
+    function syncBusNow(silent) {
+      const stop = (document.getElementById('busStopInput').value.trim() || '출퇴근 정류장').replace(/[|,]/g, ' ');
+      const num = document.getElementById('bus1Num').value.trim().replace(/[|,]/g, '');
+      const min = parseInt(document.getElementById('bus1Min').value || '0', 10);
+      const stops = parseInt(document.getElementById('bus1Stops').value || '0', 10);
+      cfg.busStop = stop; cfg.bus1Num = num; cfg.bus1Min = String(min); cfg.bus1Stops = String(stops);
+      localStorage.setItem('rp_bstop', stop); localStorage.setItem('rp_b1n', num);
+      localStorage.setItem('rp_b1m', String(min)); localStorage.setItem('rp_b1s', String(stops));
+      if (!num) { if (!silent) showToast('버스 번호를 입력해 주세요'); return; }
+      sendBle(`B:${stop}|${num},${min},${stops}|`);
+      if (!silent) showToast(`${stop} ${num}번 버스 정보를 전송했습니다`);
+    }
+
     function saveBtAutoRules() {
       const on = document.getElementById('chkBtAutoOn').checked;
       const aud = parseInt(document.getElementById('btAudioModeSel').value, 10);
       const car = parseInt(document.getElementById('btCarModeSel').value, 10);
-      if (isNativeApp) try { window.AndroidBridge.setBtAutoConfig(on, aud, car, false); } catch (_) {}
+      const retPet = document.getElementById('chkBtDiscPet').checked;
+      if (isNativeApp) try { window.AndroidBridge.setBtAutoConfig(on, aud, car, retPet); } catch (_) {}
       showToast('블루투스 자동 전환 규칙을 저장했습니다');
     }
 
@@ -975,6 +1779,7 @@
 
     function saveVipSettings() {
       const kw = document.getElementById('vipKeywordsInput').value.trim();
+      cfg.vipKeywords = kw;
       localStorage.setItem('rp_vip_kw', kw);
       if (isNativeApp) try { window.AndroidBridge.saveVipSettings(true, 'kakao,insta,call,msg', kw); } catch (_) {}
       showToast('VIP 알림 필터를 저장했습니다');
@@ -988,6 +1793,7 @@
 
     function saveOwnerContact() {
       const v = document.getElementById('ownerContactInput').value.trim();
+      cfg.owner = v;
       localStorage.setItem('rp_owner', v);
       if (v) sendBle(`L:${v}`);
       showToast('분실 연락처를 저장했습니다');
@@ -1089,6 +1895,10 @@
       document.getElementById('ownerContactInput').value = cfg.owner;
       document.getElementById('vipKeywordsInput').value = cfg.vipKeywords;
       document.getElementById('apiKeyInput').value = cfg.apiKey;
+      document.getElementById('busStopInput').value = cfg.busStop;
+      document.getElementById('bus1Num').value = cfg.bus1Num;
+      document.getElementById('bus1Min').value = cfg.bus1Min;
+      document.getElementById('bus1Stops').value = cfg.bus1Stops;
 
       updateDdayPreview();
       updateAudioButtons();
