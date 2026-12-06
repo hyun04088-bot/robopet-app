@@ -18,6 +18,9 @@ import android.bluetooth.le.ScanCallback;
 import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -33,19 +36,26 @@ import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.MediaStore;
 import android.provider.Settings;
+import android.util.Base64;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,11 +70,14 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final UUID TX_CHAR_UUID = UUID.fromString("6e400004-b5a3-f393-e0a9-e50e24dcca9e");
     private static final UUID CCCD_UUID    = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
 
+    private static final int FILE_CHOOSER_REQ_CODE = 2026;
+
     private static MainActivity instance;
 
     private WebView webView;
     private Handler mainHandler;
     private SharedPreferences appPrefs;
+    private ValueCallback<Uri[]> filePathCallback;
 
     private BluetoothAdapter btAdapter;
     private BluetoothLeScanner bleScanner;
@@ -79,8 +92,8 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     // 블루투스 기기 연결 시 키링 화면 자동 전환 설정
     private boolean btAutoSwitchEnabled = true;
-    private int btAudioMode = 7;          // 기본값 7: MODE_MUSIC (유튜브뮤직)
-    private int btCarMode = 19;           // 기본값 19: MODE_NAV (나침반 내비)
+    private int btAudioMode = 7;          // 7: MODE_MUSIC
+    private int btCarMode = 19;           // 19: MODE_NAV
     private boolean btReturnPetOnDisc = false;
 
     // 스마트폰 디지털 나침반 센서
@@ -155,6 +168,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         ws.setDomStorageEnabled(true);
         ws.setGeolocationEnabled(true);
         ws.setAllowFileAccess(true);
+        ws.setAllowContentAccess(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
 
         webView.addJavascriptInterface(new NativeBridge(), "AndroidBridge");
@@ -167,10 +181,39 @@ public class MainActivity extends Activity implements SensorEventListener {
                 pushBatteryState(true);
             }
         });
+
+        // WebView GPS 권한 + 갤러리 다중 파일 선택기(<input type="file" multiple>) 지원
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
                 callback.invoke(origin, true, false);
+            }
+
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams fileChooserParams) {
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
+                filePathCallback = callback;
+                try {
+                    Intent intent = fileChooserParams.createIntent();
+                    intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                    startActivityForResult(intent, FILE_CHOOSER_REQ_CODE);
+                    return true;
+                } catch (Exception e) {
+                    try {
+                        Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+                        fallback.addCategory(Intent.CATEGORY_OPENABLE);
+                        fallback.setType("*/*");
+                        fallback.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
+                        fallback.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                        startActivityForResult(Intent.createChooser(fallback, "짤피드 파일 선택"), FILE_CHOOSER_REQ_CODE);
+                        return true;
+                    } catch (Exception ex) {
+                        filePathCallback = null;
+                        return false;
+                    }
+                }
             }
         });
 
@@ -183,6 +226,29 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         requestAllNeededPermissions();
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_CHOOSER_REQ_CODE) {
+            if (filePathCallback == null) return;
+            Uri[] results = null;
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                ClipData clipData = data.getClipData();
+                if (clipData != null && clipData.getItemCount() > 0) {
+                    results = new Uri[clipData.getItemCount()];
+                    for (int i = 0; i < clipData.getItemCount(); i++) {
+                        results[i] = clipData.getItemAt(i).getUri();
+                    }
+                } else if (data.getData() != null) {
+                    results = new Uri[]{ data.getData() };
+                }
+            }
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     private void registerSystemReceiver(BroadcastReceiver receiver, IntentFilter filter) {
@@ -211,7 +277,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
             String name = dev.getName();
             if (name == null) name = "";
-            if (name.startsWith("RoboPet")) return; // 내 키링 본체는 무시
+            if (name.startsWith("RoboPet")) return;
 
             String action = intent.getAction();
             String kind = classifyBluetoothDevice(dev, name);
@@ -231,7 +297,6 @@ public class MainActivity extends Activity implements SensorEventListener {
     private String classifyBluetoothDevice(BluetoothDevice dev, String rawName) {
         String low = rawName.toLowerCase(Locale.ROOT);
 
-        // 1) 차량 블루투스 판별 (클래스 + 대표 차종/키워드)
         BluetoothClass bc = dev.getBluetoothClass();
         if (bc != null && bc.getDeviceClass() == BluetoothClass.Device.AUDIO_VIDEO_CAR_AUDIO) {
             return "car";
@@ -245,7 +310,6 @@ public class MainActivity extends Activity implements SensorEventListener {
             if (low.contains(k)) return "car";
         }
 
-        // 2) 이어폰 / 헤드셋 / 오디오 판별
         if (bc != null) {
             int major = bc.getMajorDeviceClass();
             int dc = bc.getDeviceClass();
@@ -300,7 +364,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     }
 
     // ============================================================
-    // 2. 스마트폰 디지털 나침반 센서 (방위각 0~359도 실시간 측정)
+    // 2. 스마트폰 디지털 나침반 센서
     // ============================================================
     private void startCompassSensor() {
         if (sensorManager == null || compassActive) return;
@@ -360,7 +424,6 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {
-        // 별도 처리 불필요
     }
 
     // ============================================================
@@ -584,7 +647,74 @@ public class MainActivity extends Activity implements SensorEventListener {
     }
 
     // ============================================================
-    // 5. WebView <-> Android 네이티브 브릿지
+    // 5. PNG 목업 캡처 갤러리 저장 & 인스타 스토리 공유 (Android 10+ MediaStore)
+    // ============================================================
+    private void saveAndSharePngInternal(String base64Data, String fileName, boolean openShare) {
+        try {
+            if (base64Data == null || base64Data.isEmpty()) return;
+            String clean = base64Data;
+            int comma = clean.indexOf(',');
+            if (comma >= 0) clean = clean.substring(comma + 1);
+            byte[] pngBytes = Base64.decode(clean, Base64.DEFAULT);
+
+            String safeName = (fileName != null && !fileName.isEmpty())
+                    ? fileName.replaceAll("[^a-zA-Z0-9._-]", "_")
+                    : ("DuoRing_" + System.currentTimeMillis() + ".png");
+            if (!safeName.endsWith(".png")) safeName += ".png";
+
+            Uri savedUri = null;
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentResolver resolver = getContentResolver();
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Images.Media.DISPLAY_NAME, safeName);
+                values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/DuoRing");
+                values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                savedUri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                if (savedUri != null) {
+                    try (OutputStream out = resolver.openOutputStream(savedUri)) {
+                        if (out != null) out.write(pngBytes);
+                    }
+                    values.clear();
+                    values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                    resolver.update(savedUri, values, null, null);
+                }
+            } else {
+                File dir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+                if (dir != null) {
+                    File outFile = new File(dir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                        fos.write(pngBytes);
+                    }
+                    savedUri = Uri.fromFile(outFile);
+                }
+            }
+
+            if (savedUri != null) {
+                evalJs("if(window.onNativePngSaved) window.onNativePngSaved(true,'갤러리(Pictures/DuoRing)에 저장했습니다');");
+                if (openShare) {
+                    final Uri shareUri = savedUri;
+                    mainHandler.post(() -> {
+                        try {
+                            Intent share = new Intent(Intent.ACTION_SEND);
+                            share.setType("image/png");
+                            share.putExtra(Intent.EXTRA_STREAM, shareUri);
+                            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            startActivity(Intent.createChooser(share, "인스타 스토리 · 카톡 공유"));
+                        } catch (Exception ignored) {}
+                    });
+                }
+            } else {
+                evalJs("if(window.onNativePngSaved) window.onNativePngSaved(false,'이미지 저장에 실패했습니다');");
+            }
+        } catch (Exception e) {
+            evalJs("if(window.onNativePngSaved) window.onNativePngSaved(false,'이미지 변환 중 오류가 발생했습니다');");
+        }
+    }
+
+    // ============================================================
+    // 6. WebView <-> Android 네이티브 브릿지
     // ============================================================
     public class NativeBridge {
         @JavascriptInterface
@@ -674,8 +804,13 @@ public class MainActivity extends Activity implements SensorEventListener {
             forwardNotificationToKeychain(
                     app != null && !app.isEmpty() ? app : "카톡",
                     sender != null && !sender.isEmpty() ? sender : "내 사랑",
-                    msg != null && !msg.isEmpty() ? msg : "오늘 저녁 뭐 먹을까? 💕"
+                    msg != null && !msg.isEmpty() ? msg : "오늘 저녁 뭐 먹을까?"
             );
+        }
+
+        @JavascriptInterface
+        public void saveAndSharePng(String base64Data, String fileName, boolean openShare) {
+            new Thread(() -> saveAndSharePngInternal(base64Data, fileName, openShare)).start();
         }
 
         @JavascriptInterface
