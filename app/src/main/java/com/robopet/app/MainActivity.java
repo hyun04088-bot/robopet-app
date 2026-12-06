@@ -271,14 +271,22 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     private String getModeShortName(int mode) {
         switch (mode) {
+            case 0:  return "앱서랍";
             case 1:  return "로봇펫";
             case 2:  return "도트냥";
             case 3:  return "시계·타이머";
+            case 4:  return "포토앨범";
+            case 5:  return "커플톡톡";
+            case 6:  return "메모장";
             case 7:  return "유튜브뮤직";
             case 14: return "날씨";
             case 15: return "버스알림";
+            case 16: return "기기찾기";
+            case 17: return "할일체크";
             case 18: return "아쿠아리움";
             case 19: return "나침반내비";
+            case 20: return "미니영상";
+            case 21: return "감성짤피드";
             default: return "자동화면";
         }
     }
