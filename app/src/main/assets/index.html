@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -8,19 +9,22 @@
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script>
-    tailwind.config = {
-      darkMode: 'media',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'media',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes sirenBlink {
@@ -161,14 +165,22 @@
         </button>
       </div>
 
-      <!-- 오디오(8비트 게임 BGM / 부저 SFX) & 화면 밝기 컨트롤 -->
+      <!-- 스마트 무드 · 8비트 BGM · 효과음 · 밝기 통합 컨트롤 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[22px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3.5">
         <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[13px] font-bold">상황 맞춤형 스마트 무드</div>
+            <div class="text-[11px] text-neutral-400">비·눈 → 야경 빗방울 · 심야 → 드림 노을 · 하트 → 하트 눈</div>
+          </div>
+          <button id="smartMoodBtn" onclick="toggleSmartMood()" class="px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold active:scale-95 transition shrink-0">자동 ON</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-black/[0.04] dark:border-white/[0.05]">
           <div>
             <div class="text-[13px] font-bold">게임 8비트 배경음악 (BGM)</div>
             <div class="text-[11px] text-neutral-400">14종 오락실 전용 5곡 칩튠 자동 재생</div>
           </div>
-          <button id="bgmToggleBtn" onclick="toggleGameBgm()" class="px-3 py-1.5 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[11px] font-bold active:scale-95 transition">BGM ON</button>
+          <button id="bgmToggleBtn" onclick="toggleGameBgm()" class="px-3 py-1.5 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[11px] font-bold active:scale-95 transition shrink-0">BGM ON</button>
         </div>
 
         <div class="flex items-center justify-between pt-3 border-t border-black/[0.04] dark:border-white/[0.05]">
@@ -176,7 +188,7 @@
             <div class="text-[13px] font-bold">키링 전체 효과음 (부저)</div>
             <div class="text-[11px] text-neutral-400">터치음 · 알림음 · PixelFX 타격음</div>
           </div>
-          <button id="sfxToggleBtn" onclick="toggleKeyringSfx()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold active:scale-95 transition">소리 ON</button>
+          <button id="sfxToggleBtn" onclick="toggleKeyringSfx()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold active:scale-95 transition shrink-0">소리 ON</button>
         </div>
 
         <div class="pt-3 border-t border-black/[0.04] dark:border-white/[0.05] space-y-2">
@@ -398,11 +410,34 @@
 
 
     <!-- =====================================================================
-         [TAB 4] 커플 (COUPLE): 실시간 240×280 그림판 · 수신함 · 톡톡 · 디데이 · 할 일
+         [TAB 4] 커플 (COUPLE): 그림판(+목업 PNG 공유) · 만남감지 · 취향매칭 · 톡톡 · 디데이
          ===================================================================== -->
     <section id="tab-couple" class="hidden space-y-4">
 
-      <!-- 실시간 240x280 커플 캔버스 (그리기 / 연인 수신함 전환) -->
+      <!-- 커플 근접 만남 자동 감지 & 누적 데이트 카운터 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-rose-500">PROXIMITY MEET COUNTER</p>
+            <h3 class="text-[15px] font-bold mt-0.5">우리 함께 만난 기록</h3>
+          </div>
+          <span id="meetCountBadge" class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[13px] font-extrabold">0회</span>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 bg-[#F6F6F4] dark:bg-[#1C1F27] rounded-xl px-3 py-2">
+          <span id="meetLastInfo" class="truncate">최근 만남 기록 대기 중</span>
+          <label class="flex items-center gap-1.5 font-semibold shrink-0 ml-2 cursor-pointer text-neutral-700 dark:text-neutral-200">
+            <input id="chkAutoMeet" type="checkbox" checked onchange="toggleAutoMeet(this.checked)" class="accent-rose-500" />
+            <span>근접 자동감지</span>
+          </label>
+        </div>
+
+        <button onclick="triggerCoupleMeet(false)" class="w-full py-2.5 rounded-xl bg-rose-500 text-white text-[12px] font-bold active:scale-95 transition">
+          우리 만났다! 체크 (양쪽 키링 하트 폭죽)
+        </button>
+      </div>
+
+      <!-- 실시간 240x280 커플 캔버스 + 키링 목업 PNG 저장/인스타 공유 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[26px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
         <div class="flex items-center justify-between px-1">
           <div>
@@ -438,7 +473,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[11px] text-neutral-400">
               <span>굵기</span>
-              <input id="penSizeInput" type="range" min="1" max="10" value="4" oninput="penRadius=parseInt(this.value,10)" class="w-16 accent-rose-500" />
+              <input id="penSizeInput" type="range" min="1" max="10" value="4" oninput="setPenRadius(this.value)" class="w-16 accent-rose-500" />
             </div>
           </div>
 
@@ -461,6 +496,50 @@
           <button onclick="replayReceivedToKeyring()" class="w-full py-2.5 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold active:scale-95 transition">
             받은 그림 내 키링에 다시 전송
           </button>
+        </div>
+
+        <!-- 키링 목업 PNG 캡처 & 인스타 스토리 공유 버튼 -->
+        <div class="pt-2.5 border-t border-black/[0.04] dark:border-white/[0.05] grid grid-cols-2 gap-2">
+          <button onclick="captureKeyringMockup(false)" class="py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[11px] font-bold text-neutral-700 dark:text-neutral-200 active:scale-95 transition">
+            키링 목업 PNG 저장
+          </button>
+          <button onclick="captureKeyringMockup(true)" class="py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white text-[11px] font-bold active:scale-95 transition">
+            인스타 스토리 공유
+          </button>
+        </div>
+      </div>
+
+      <!-- 데이트 · 영화 취향 매칭 스와이프 (MATCH! 폭죽 전송) -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-amber-500">DATE &amp; MOVIE SWIPE</p>
+            <h3 class="text-[15px] font-bold mt-0.5">취향 매칭 스와이프</h3>
+          </div>
+          <span id="swipeProgressBadge" class="text-[11px] font-semibold text-neutral-400">1 / 10</span>
+        </div>
+
+        <div id="swipeMatchBanner" class="hidden rounded-2xl bg-amber-500/15 border border-amber-500/35 px-3.5 py-2.5 text-center">
+          <div class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">MATCH! 두 사람 취향 일치</div>
+          <div id="swipeMatchTitle" class="text-[14px] font-bold mt-0.5">-</div>
+        </div>
+
+        <!-- 스와이프 카드 -->
+        <div id="swipeCard" class="rounded-[22px] bg-[#0F1117] text-white p-5 text-center space-y-1.5 border border-white/10 select-none touch-pan-y transition-transform duration-200">
+          <span id="swipeCardCat" class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-sky-300">데이트 코스</span>
+          <div id="swipeCardTitle" class="text-[18px] font-extrabold tracking-tight pt-1">한강 야경 피크닉</div>
+          <p id="swipeCardSub" class="text-[11px] text-white/55">좌로 밀면 패스 · 우로 밀면 좋아요</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="swipeDecide(false)" class="py-2.5 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500 text-[12px] font-bold active:scale-95 transition">패스</button>
+          <button onclick="swipeDecide(true)" class="py-2.5 rounded-xl bg-rose-500 text-white text-[12px] font-bold active:scale-95 transition">좋아요</button>
+          <button onclick="sendDirectMatch()" class="py-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[12px] font-bold active:scale-95 transition">MATCH! 전송</button>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <input id="customSwipeInput" type="text" maxlength="20" placeholder="직접 후보 추가 (예: 성수동 팝업, 오마카세)" class="flex-1 px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+          <button onclick="addCustomSwipeItem()" class="px-3 py-2 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold shrink-0">추가</button>
         </div>
       </div>
 
@@ -512,9 +591,44 @@
 
 
     <!-- =====================================================================
-         [TAB 5] 설정 (SETTINGS): 나침반 내비 · 버스 · 블루투스 자동화 · VIP 알림 · 백업
+         [TAB 5] 설정 (SETTINGS): 부팅로고 · 나침반 내비 · 버스 · BT자동화 · VIP · 백업
          ===================================================================== -->
     <section id="tab-settings" class="hidden space-y-4">
+
+      <!-- 커스텀 PixelFX 부팅 로고 선택기 -->
+      <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-[14px] font-bold">커스텀 PixelFX 부팅 로고</h3>
+            <p class="text-[11px] text-neutral-400">키링 전원을 켤 때 재생되는 오프닝 연출</p>
+          </div>
+          <button onclick="previewBootLogo()" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold active:scale-95 transition">미리보기</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="bootOpt-0" onclick="selectBootLogo(0)" class="p-2.5 rounded-xl border text-left transition">
+            <div class="text-[12px] font-bold">01 네온 하트 폭발</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">도트 하트 · 핑크 마법진</div>
+          </button>
+          <button id="bootOpt-1" onclick="selectBootLogo(1)" class="p-2.5 rounded-xl border text-left transition">
+            <div class="text-[12px] font-bold">02 사이버 스캔</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">시안 번개 · 하이테크 라인</div>
+          </button>
+          <button id="bootOpt-2" onclick="selectBootLogo(2)" class="p-2.5 rounded-xl border text-left transition">
+            <div class="text-[12px] font-bold">03 도트 냥이 인사</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">파스텔 민트냥 점프</div>
+          </button>
+          <button id="bootOpt-3" onclick="selectBootLogo(3)" class="p-2.5 rounded-xl border text-left transition">
+            <div class="text-[12px] font-bold">04 커플 이니셜</div>
+            <div class="text-[10px] text-neutral-400 mt-0.5">황금 링 · 내 이니셜 각인</div>
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="bootInitialInput" type="text" maxlength="12" placeholder="이니셜 문구 (예: D ♥ R, 민수♥지연)" class="flex-1 px-3 py-2 rounded-xl bg-[#F6F6F4] dark:bg-[#1C1F27] text-[12px] outline-none" />
+          <button onclick="applyBootLogoToKeyring()" class="px-3.5 py-2 rounded-xl bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[12px] font-bold shrink-0 active:scale-95 transition">적용</button>
+        </div>
+      </div>
 
       <!-- 1. 디지털 나침반 & 대중교통 경로 안내 -->
       <div class="bg-white dark:bg-[#14161C] rounded-[24px] p-4 border border-black/[0.04] dark:border-white/[0.06] space-y-3">
@@ -729,7 +843,12 @@
       busStop:     localStorage.getItem('rp_bstop') || '우리집 앞 정류장',
       bus1Num:     localStorage.getItem('rp_b1n') || '146',
       bus1Min:     localStorage.getItem('rp_b1m') || '5',
-      bus1Stops:   localStorage.getItem('rp_b1s') || '3'
+      bus1Stops:   localStorage.getItem('rp_b1s') || '3',
+      bootIdx:     parseInt(localStorage.getItem('rp_boot_idx') || '0', 10),
+      bootInit:    localStorage.getItem('rp_boot_init') || 'D ♥ R',
+      meetCount:   parseInt(localStorage.getItem('rp_meet_cnt') || '0', 10),
+      meetLast:    localStorage.getItem('rp_meet_last') || '최근 만남 기록 대기 중',
+      autoMeet:    localStorage.getItem('rp_auto_meet') !== '0'
     };
 
     let bleConnected = false, bleDevice = null, bleDrawRxChar = null, bleDrawTxChar = null;
@@ -737,27 +856,33 @@
     let bleWriting = false;
 
     let mqttClient = null, mqttConnected = false;
-    let gameBgmOn  = localStorage.getItem('rp_bgm') !== '0';
+    let gameBgmOn    = localStorage.getItem('rp_bgm') !== '0';
     let keyringSfxOn = localStorage.getItem('rp_sfx') !== '0';
+    let smartMoodOn  = localStorage.getItem('rp_smart_mood') !== '0';
     let isDrawerOpen = false;
     let curTab = 'home';
+    let activeCoupleCanvas = 'send';
 
     let curLat = null, curLng = null, curLocLabel = '현재 GPS 위치';
     let curHeading = 0, navDest = null, lastNavPushMs = 0;
+    let lastAutoMeetMs = parseInt(localStorage.getItem('rp_meet_last_ms') || '0', 10);
 
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toastBanner');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2500);
     }
 
     function updateScreenClock() {
       const now = new Date();
-      document.getElementById('screenClock').textContent =
-        String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('screenClock');
+      if (el) {
+        el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
     }
     updateScreenClock();
     setInterval(updateScreenClock, 15000);
@@ -765,12 +890,13 @@
     function switchTab(tabId) {
       curTab = tabId;
       ['home', 'directory', 'feed', 'couple', 'settings'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabId);
+        const sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tabId);
         const nav = document.getElementById('nav-' + t);
-        if (t === tabId) {
-          nav.className = 'flex flex-col items-center justify-center gap-1 text-[#111318] dark:text-white font-bold transition';
-        } else {
-          nav.className = 'flex flex-col items-center justify-center gap-1 text-neutral-400 font-medium transition';
+        if (nav) {
+          nav.className = (t === tabId)
+            ? 'flex flex-col items-center justify-center gap-1 text-[#111318] dark:text-white font-bold transition'
+            : 'flex flex-col items-center justify-center gap-1 text-neutral-400 font-medium transition';
         }
       });
       if (isNativeApp) {
@@ -789,7 +915,7 @@
     }
 
     // =========================================================================
-    // 2. 상시 로봇 눈 디스플레이 & 스와이프 5대 목차 서랍
+    // 2. 상시 로봇 눈 디스플레이 · 스와이프 서랍 · 스마트 무드 · 오디오
     // =========================================================================
     function openKeyringDrawer() {
       isDrawerOpen = true;
@@ -810,6 +936,7 @@
 
     (function initScreenSwipe() {
       const scr = document.getElementById('keyringScreen');
+      if (!scr) return;
       let sy = 0;
       scr.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
       scr.addEventListener('touchend', e => {
@@ -819,10 +946,10 @@
       }, { passive: true });
     })();
 
-    // 자연스러운 눈 깜빡임
     setInterval(() => {
       if (isDrawerOpen) return;
       const l = document.getElementById('leftEye'), r = document.getElementById('rightEye');
+      if (!l || !r) return;
       l.style.transform = 'scaleY(0.12)'; r.style.transform = 'scaleY(0.12)';
       setTimeout(() => { l.style.transform = 'scaleY(1)'; r.style.transform = 'scaleY(1)'; }, 150);
     }, 3600);
@@ -850,24 +977,38 @@
       showToast(`키링 화면 → ${title}`);
     }
 
-    function updateAudioButtons() {
+    function updateHomeTogglesUI() {
+      const moodBtn = document.getElementById('smartMoodBtn');
+      moodBtn.textContent = smartMoodOn ? '자동 ON' : '자동 OFF';
+      moodBtn.className = smartMoodOn
+        ? 'px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold active:scale-95 transition shrink-0'
+        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition shrink-0';
+
       const bgmBtn = document.getElementById('bgmToggleBtn');
       bgmBtn.textContent = gameBgmOn ? 'BGM ON' : 'BGM OFF';
       bgmBtn.className = gameBgmOn
-        ? 'px-3 py-1.5 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[11px] font-bold active:scale-95 transition'
-        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition';
+        ? 'px-3 py-1.5 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318] text-[11px] font-bold active:scale-95 transition shrink-0'
+        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition shrink-0';
 
       const sfxBtn = document.getElementById('sfxToggleBtn');
       sfxBtn.textContent = keyringSfxOn ? '소리 ON' : '무음 OFF';
       sfxBtn.className = keyringSfxOn
-        ? 'px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold active:scale-95 transition'
-        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition';
+        ? 'px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold active:scale-95 transition shrink-0'
+        : 'px-3 py-1.5 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-400 text-[11px] font-bold active:scale-95 transition shrink-0';
+    }
+
+    function toggleSmartMood() {
+      smartMoodOn = !smartMoodOn;
+      localStorage.setItem('rp_smart_mood', smartMoodOn ? '1' : '0');
+      updateHomeTogglesUI();
+      sendBle(`M:MOOD,${smartMoodOn ? 1 : 0}`);
+      showToast(smartMoodOn ? '상황 맞춤형 스마트 무드를 켰습니다' : '스마트 무드 자동 전환을 껐습니다');
     }
 
     function toggleGameBgm() {
       gameBgmOn = !gameBgmOn;
       localStorage.setItem('rp_bgm', gameBgmOn ? '1' : '0');
-      updateAudioButtons();
+      updateHomeTogglesUI();
       sendBle(`M:BGM,${gameBgmOn ? 1 : 0}`);
       showToast(gameBgmOn ? '게임 8비트 BGM을 켰습니다' : '게임 8비트 BGM을 껐습니다');
     }
@@ -875,7 +1016,7 @@
     function toggleKeyringSfx() {
       keyringSfxOn = !keyringSfxOn;
       localStorage.setItem('rp_sfx', keyringSfxOn ? '1' : '0');
-      updateAudioButtons();
+      updateHomeTogglesUI();
       sendBle(`M:SND,${keyringSfxOn ? 1 : 0}`);
       showToast(keyringSfxOn ? '키링 효과음을 켰습니다' : '키링을 무음 모드로 설정했습니다');
     }
@@ -889,7 +1030,39 @@
     }
 
     // =========================================================================
-    // 3. BLE 연결 (AndroidBridge 네이티브 + Web Bluetooth 폴백)
+    // 3. 커스텀 PixelFX 부팅 로고 선택기 (M:BOOT / M:BOOT_TEST)
+    // =========================================================================
+    function renderBootLogoSelection() {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('bootOpt-' + i);
+        if (!el) continue;
+        el.className = (i === cfg.bootIdx)
+          ? 'p-2.5 rounded-xl border border-rose-500 bg-rose-500/10 text-left transition'
+          : 'p-2.5 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[#F6F6F4] dark:bg-[#1C1F27] text-left transition';
+      }
+    }
+
+    function selectBootLogo(idx) {
+      cfg.bootIdx = idx;
+      localStorage.setItem('rp_boot_idx', String(idx));
+      renderBootLogoSelection();
+    }
+
+    function applyBootLogoToKeyring() {
+      const initTxt = (document.getElementById('bootInitialInput').value.trim() || 'D ♥ R').replace(/,/g, ' ').slice(0, 12);
+      cfg.bootInit = initTxt;
+      localStorage.setItem('rp_boot_init', initTxt);
+      sendBle(`M:BOOT,${cfg.bootIdx},${initTxt}`);
+      showToast('커스텀 부팅 로고를 키링에 저장 · 미리보기 합니다');
+    }
+
+    function previewBootLogo() {
+      sendBle('M:BOOT_TEST');
+      showToast('키링 화면에서 부팅 로고를 미리보기합니다');
+    }
+
+    // =========================================================================
+    // 4. BLE 연결 (AndroidBridge 네이티브 + Web Bluetooth 폴백)
     // =========================================================================
     function updateBleStatusUI(connected, label) {
       bleConnected = connected;
@@ -989,7 +1162,6 @@
       }
     }
 
-    // 네이티브 브릿지 콜백 등록
     window.onNativeReady = (autoConn, connected) => {
       document.getElementById('chkAutoConnect').checked = !!autoConn;
       if (connected) window.onNativeBleConnected('RoboPet');
@@ -999,6 +1171,8 @@
       updateBleStatusUI(true, '연결됨');
       const now = new Date();
       sendBle(`T:${now.getFullYear()},${now.getMonth()+1},${now.getDate()},${now.getHours()},${now.getMinutes()},${now.getSeconds()}`);
+      sendBle(`M:MOOD,${smartMoodOn ? 1 : 0}`);
+      sendBle(`M:BGM,${gameBgmOn ? 1 : 0}`);
       syncWeatherNow(true);
       showToast('키링과 블루투스 연결 완료');
     };
@@ -1025,6 +1199,7 @@
     };
     window.onNativeBtAutoEvent = (name, kind, mode, label) => showToast(label);
     window.onNativeVipNotif = text => showToast(`VIP 알림 전송: ${text}`);
+    window.onNativePngSaved = (ok, msg) => showToast(msg || (ok ? '목업 이미지를 저장했습니다' : '저장 실패'));
 
     function triggerPhoneFinderAlarm(title) {
       document.getElementById('alarmTitle').textContent = title || '키링이 휴대폰을 찾고 있습니다';
@@ -1037,7 +1212,7 @@
     }
 
     // =========================================================================
-    // 4. 1,000+ 감성 짤피드 금고 (IndexedDB + 32색 RLE 압축 + BLE 청크 전송)
+    // 5. 1,000+ 감성 짤피드 금고 (IndexedDB + 32색 RLE 압축 + BLE 청크 전송)
     // =========================================================================
     const VAULT_DB_NAME = 'DuoRingFeedVault';
     const VAULT_STORE   = 'clips';
@@ -1112,6 +1287,7 @@
       curVaultFilter = tag;
       ['all', 'night', 'dream', 'neon', 'pixel'].forEach(t => {
         const btn = document.getElementById('vf-' + t);
+        if (!btn) return;
         btn.className = (t === tag)
           ? 'px-2.5 py-1 rounded-full bg-[#111318] dark:bg-white text-white dark:text-[#111318]'
           : 'px-2.5 py-1 rounded-full bg-[#F6F6F4] dark:bg-[#1C1F27] text-neutral-500';
@@ -1145,9 +1321,7 @@
       });
     }
 
-    // 32색 균일 양자화 + RLE 압축 (RPF2)
     function encodeFramesToRpf2(frameRgbaList, w, h, fps) {
-      // 32색 적응형 빈도수 팔레트 추출 (4-bit 버킷 집계)
       const hist = new Map();
       for (const rgba of frameRgbaList) {
         for (let i = 0; i < rgba.length; i += 8) {
@@ -1205,8 +1379,7 @@
         return btoa(bin);
       };
 
-      const rleU8 = new Uint8Array(rle);
-      return { w, h, frames: frameRgbaList.length, fps, palB64: toB64(palBytes), rleU8 };
+      return { w, h, frames: frameRgbaList.length, fps, palB64: toB64(palBytes), rleU8: new Uint8Array(rle) };
     }
 
     function bytesToB64(u8, start, end) {
@@ -1238,7 +1411,7 @@
         sendBle(`Z:PAL,${clip.palB64}`);
         await new Promise(r => setTimeout(r, 50));
 
-        const CHUNK = 126; // Base64 168 chars + 4 = 172 bytes (MTU 250 안전)
+        const CHUNK = 126;
         const total = rleU8.length;
         for (let off = 0; off < total; off += CHUNK) {
           const end = Math.min(total, off + CHUNK);
@@ -1275,7 +1448,6 @@
       showToast(`감성 셰이더 → ${name}`);
     }
 
-    // 갤러리 동영상 / 이미지 일괄 압축 저장
     async function handleGalleryFilesImport(files) {
       if (!files || files.length === 0) return;
       const W = 60, H = 70;
@@ -1336,7 +1508,6 @@
       showToast(`${added}개 짤을 금고에 저장했습니다`);
     }
 
-    // 오프라인 감성 시그니처 12종 프로시저럴 생성기
     async function generateStarterMoodPack() {
       const W = 60, H = 70;
       const off = document.createElement('canvas'); off.width = W; off.height = H;
@@ -1377,9 +1548,7 @@
             ctx.globalAlpha = 1;
           } else if (pr.type === 'rain' || pr.type === 'fall') {
             for (let k = 0; k < 12; k++) {
-              const rx = (k * 7 + f * 2) % W;
-              const ry = (k * 9 + f * 7) % H;
-              ctx.fillRect(rx, ry, 2, 7);
+              ctx.fillRect((k * 7 + f * 2) % W, (k * 9 + f * 7) % H, 2, 7);
             }
           } else if (pr.type === 'door') {
             ctx.fillStyle = '#e0f2fe'; ctx.fillRect(22, 20, 16, 30);
@@ -1436,7 +1605,9 @@
           const r = await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}&limit=10&rating=g`);
           const j = await r.json();
           (j.data || []).forEach(it => {
-            const u = it.images?.fixed_width_small_still?.url || it.images?.downsized_still?.url;
+            const imgs = it && it.images ? it.images : null;
+            const u = (imgs && imgs.fixed_width_small_still && imgs.fixed_width_small_still.url)
+                   || (imgs && imgs.downsized_still && imgs.downsized_still.url) || '';
             if (u) urls.push({ url: u, title: (it.title || '감성 짤').slice(0, 14) });
           });
         } else {
@@ -1484,7 +1655,7 @@
     }
 
     // =========================================================================
-    // 5. 커플 MQTT · 실시간 240×280 그림판 · 수신함 · 톡톡 · 디데이 · 할 일
+    // 6. 커플 만남 감지 · 목업 PNG 공유 · 취향 매칭 스와이프 · 캔버스/MQTT
     // =========================================================================
     const QUICK_TALK_LABELS = ['보고싶어!', '퇴근 중!', '밥 먹자!', '사랑해!', '전화해줘!', '잘 자요!'];
     const rCanvas = document.getElementById('recvCoupleCanvas');
@@ -1492,7 +1663,236 @@
     rCtx.fillStyle = '#000'; rCtx.fillRect(0, 0, 240, 280);
     let receivedStrokeLog = [];
 
+    function updateMeetUI() {
+      document.getElementById('meetCountBadge').textContent = `${cfg.meetCount}회`;
+      document.getElementById('meetLastInfo').textContent = cfg.meetLast;
+      document.getElementById('chkAutoMeet').checked = cfg.autoMeet;
+    }
+
+    function toggleAutoMeet(on) {
+      cfg.autoMeet = !!on;
+      localStorage.setItem('rp_auto_meet', on ? '1' : '0');
+      showToast(on ? '커플 근접 자동 감지를 켰습니다' : '근접 자동 감지를 껐습니다');
+    }
+
+    function triggerCoupleMeet(isAuto) {
+      cfg.meetCount++;
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const place = (curLocLabel || '함께한 장소').replace(/,/g, ' ').slice(0, 18);
+      cfg.meetLast = `${dateStr} · ${place}`;
+      lastAutoMeetMs = Date.now();
+
+      localStorage.setItem('rp_meet_cnt', String(cfg.meetCount));
+      localStorage.setItem('rp_meet_last', cfg.meetLast);
+      localStorage.setItem('rp_meet_last_ms', String(lastAutoMeetMs));
+      updateMeetUI();
+
+      const cmd = `CM:MEET,${cfg.meetCount},${place}`;
+      sendBle(cmd);
+      if (mqttClient && mqttConnected) mqttClient.publish(getPartnerTopic(), cmd, { qos: 0 });
+      showToast(isAuto ? `근접 만남 자동 기록! #${cfg.meetCount}회` : `우리 만났다! #${cfg.meetCount}회 하트 폭죽 발송`);
+    }
+
+    function broadcastProximityPing() {
+      if (!cfg.autoMeet || !mqttClient || !mqttConnected || curLat === null || curLng === null) return;
+      const payload = JSON.stringify({ lat: curLat, lng: curLng, ts: Date.now() });
+      mqttClient.publish(`robopet_couple/${cfg.room}/prox_${cfg.role}`, payload, { qos: 0 });
+    }
+    setInterval(broadcastProximityPing, 25000);
+
+    // 구형 WebView 100% 호환 라운드 사각형 경로 헬퍼
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function captureKeyringMockup(openShare) {
+      const srcCanvas = (activeCoupleCanvas === 'recv') ? rCanvas : cCanvas;
+      const out = document.createElement('canvas');
+      out.width = 720;
+      out.height = 1080;
+      const ctx = out.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, 720, 1080);
+      bg.addColorStop(0, '#0F1118');
+      bg.addColorStop(0.55, '#191322');
+      bg.addColorStop(1, '#0A0B0F');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 720, 1080);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.font = '600 22px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('DUO RING · COUPLE KEYRING', 360, 104);
+
+      ctx.fillStyle = '#FB7185';
+      ctx.font = '800 42px Pretendard, sans-serif';
+      const ddayBadgeTxt = document.getElementById('ddayHeaderBadge').textContent || 'D+1';
+      ctx.fillText(`${cfg.dlabel} ${ddayBadgeTxt}`, 360, 162);
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(360, 232, 34, Math.PI, 0);
+      ctx.stroke();
+
+      const bx = 136, by = 248, bw = 448, bh = 528, br = 76;
+      ctx.fillStyle = '#1E222D';
+      drawRoundRectPath(ctx, bx, by, bw, bh, br);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      const sx = 168, sy = 288, sw = 384, sh = 448;
+      ctx.save();
+      drawRoundRectPath(ctx, sx, sy, sw, sh, 52);
+      ctx.clip();
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.drawImage(srcCanvas, sx, sy, sw, sh);
+      ctx.restore();
+
+      const now = new Date();
+      const stamp = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} · #${cfg.meetCount}번째 만남`;
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.font = '600 24px Pretendard, sans-serif';
+      ctx.fillText(stamp, 360, 868);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.32)';
+      ctx.font = '500 19px Pretendard, sans-serif';
+      ctx.fillText('Captured from DUO RING Keychain', 360, 912);
+
+      const dataUrl = out.toDataURL('image/png');
+      const fileName = `DuoRing_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${now.getTime() % 10000}.png`;
+
+      if (isNativeApp && typeof window.AndroidBridge.saveAndSharePng === 'function') {
+        window.AndroidBridge.saveAndSharePng(dataUrl, fileName, !!openShare);
+        showToast(openShare ? '공유 시트를 여는 중...' : '갤러리에 목업 PNG 저장 중...');
+      } else {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        a.click();
+        showToast('목업 PNG 이미지를 다운로드했습니다');
+      }
+    }
+
+    // 데이트 · 영화 취향 매칭 스와이프 (5초 디바운스로 이중 폭죽 방지)
+    const DEFAULT_SWIPE_DECK = [
+      { id: 'd1', cat: '데이트 코스', title: '한강 야경 피크닉' },
+      { id: 'd2', cat: '영화 취향',   title: '심야 영화 + 치맥' },
+      { id: 'd3', cat: '맛집 데이트', title: '따뜻한 라멘 & 카페 투어' },
+      { id: 'd4', cat: '감성 데이트', title: 'LP바 · 재즈 칵테일' },
+      { id: 'd5', cat: '액티비티',    title: '커플 반지 공방 만들기' },
+      { id: 'd6', cat: '영화 취향',   title: '집에서 넷플릭스 정주행' },
+      { id: 'd7', cat: '맛집 데이트', title: '삼겹살에 소맥 한 잔' },
+      { id: 'd8', cat: '드라이브',    title: '북악스카이웨이 야경 드라이브' },
+      { id: 'd9', cat: '감성 데이트', title: '전시회 관람 & 인생네컷' },
+      { id: 'd10',cat: '힐링 코스',   title: '만화카페 뒹굴거리기' }
+    ];
+    let swipeDeck = [];
+    try {
+      const savedDeck = JSON.parse(localStorage.getItem('rp_swipe_deck') || 'null');
+      swipeDeck = (Array.isArray(savedDeck) && savedDeck.length > 0) ? savedDeck : [...DEFAULT_SWIPE_DECK];
+    } catch (_) { swipeDeck = [...DEFAULT_SWIPE_DECK]; }
+
+    let swipeIdx = 0;
+    const mySwipeLikes = new Set();
+    const partnerSwipeLikes = new Set();
+    let lastMatchKey = '';
+    let lastMatchAtMs = 0;
+
+    function isDuplicateMatch(title) {
+      const clean = (title || '').trim();
+      return clean === lastMatchKey && (Date.now() - lastMatchAtMs) < 5000;
+    }
+
+    function markMatchFired(title) {
+      lastMatchKey = (title || '').trim();
+      lastMatchAtMs = Date.now();
+    }
+
+    function renderSwipeCard() {
+      const item = swipeDeck[swipeIdx % swipeDeck.length];
+      document.getElementById('swipeCardCat').textContent = item.cat;
+      document.getElementById('swipeCardTitle').textContent = item.title;
+      document.getElementById('swipeProgressBadge').textContent = `${(swipeIdx % swipeDeck.length) + 1} / ${swipeDeck.length}`;
+    }
+
+    function fireMatchCelebration(title, broadcast) {
+      const cleanTitle = (title || '데이트 확정').replace(/,/g, ' ').slice(0, 20).trim();
+      if (isDuplicateMatch(cleanTitle)) return;
+      markMatchFired(cleanTitle);
+
+      document.getElementById('swipeMatchBanner').classList.remove('hidden');
+      document.getElementById('swipeMatchTitle').textContent = cleanTitle;
+      const cmd = `CM:MATCH,${cleanTitle}`;
+      sendBle(cmd);
+      if (broadcast && mqttClient && mqttConnected) mqttClient.publish(getPartnerTopic(), cmd, { qos: 0 });
+      showToast(`MATCH! "${cleanTitle}" 키링 폭죽 발송!`);
+    }
+
+    function swipeDecide(liked) {
+      const card = document.getElementById('swipeCard');
+      const item = swipeDeck[swipeIdx % swipeDeck.length];
+      card.style.transform = liked ? 'translateX(46px) rotate(4deg)' : 'translateX(-46px) rotate(-4deg)';
+      setTimeout(() => {
+        card.style.transform = '';
+        if (liked) {
+          mySwipeLikes.add(item.id);
+          if (mqttClient && mqttConnected) {
+            mqttClient.publish(getPartnerTopic(), `SWIPE_LIKE:${item.id}|${item.title}`, { qos: 0 });
+          }
+          if (partnerSwipeLikes.has(item.id)) {
+            fireMatchCelebration(item.title, true);
+          } else {
+            showToast(`좋아요 선택: ${item.title}`);
+          }
+        }
+        swipeIdx = (swipeIdx + 1) % swipeDeck.length;
+        renderSwipeCard();
+      }, 160);
+    }
+
+    function sendDirectMatch() {
+      const item = swipeDeck[swipeIdx % swipeDeck.length];
+      fireMatchCelebration(item.title, true);
+    }
+
+    function addCustomSwipeItem() {
+      const v = document.getElementById('customSwipeInput').value.trim();
+      if (!v) { showToast('추가할 데이트·영화 후보를 입력해 주세요'); return; }
+      const item = { id: 'c_' + Date.now(), cat: '우리만의 후보', title: v };
+      swipeDeck.unshift(item);
+      swipeIdx = 0;
+      localStorage.setItem('rp_swipe_deck', JSON.stringify(swipeDeck.slice(0, 30)));
+      document.getElementById('customSwipeInput').value = '';
+      renderSwipeCard();
+      showToast(`"${v}" 후보를 추가했습니다`);
+    }
+
+    (function initSwipeCardGesture() {
+      const card = document.getElementById('swipeCard');
+      if (!card) return;
+      let sx = 0;
+      card.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+      card.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (dx > 45) swipeDecide(true);
+        else if (dx < -45) swipeDecide(false);
+      }, { passive: true });
+    })();
+
     function switchCoupleCanvasTab(mode) {
+      activeCoupleCanvas = mode;
       const isSend = (mode === 'send');
       document.getElementById('coupleSendWrap').classList.toggle('hidden', !isSend);
       document.getElementById('coupleRecvWrap').classList.toggle('hidden', isSend);
@@ -1521,7 +1921,32 @@
 
     function handleIncomingCoupleCmd(cmd) {
       if (!cmd) return;
+
+      if (cmd.startsWith('SWIPE_LIKE:')) {
+        const rest = cmd.slice(11);
+        const bar = rest.indexOf('|');
+        const id = bar > 0 ? rest.slice(0, bar) : rest;
+        const title = bar > 0 ? rest.slice(bar + 1) : '데이트 확정';
+        partnerSwipeLikes.add(id);
+        if (mySwipeLikes.has(id)) {
+          fireMatchCelebration(title, false);
+        }
+        return;
+      }
+
+      if (cmd.startsWith('CM:MATCH,')) {
+        const title = cmd.slice(9).trim();
+        if (isDuplicateMatch(title)) return;
+        markMatchFired(title);
+        sendBle(cmd);
+        document.getElementById('swipeMatchBanner').classList.remove('hidden');
+        document.getElementById('swipeMatchTitle').textContent = title;
+        showToast(`취향 MATCH! "${title}"`);
+        return;
+      }
+
       sendBle(cmd);
+
       const badge = document.getElementById('recvLastMsgBadge');
       if (cmd === 'C') {
         rCtx.fillStyle = '#000'; rCtx.fillRect(0, 0, 240, 280);
@@ -1537,6 +1962,15 @@
         const idx = Math.max(0, Math.min(5, parseInt(cmd.slice(2), 10) || 0));
         badge.textContent = `연인 톡톡: ${QUICK_TALK_LABELS[idx]}`;
         showToast(`연인 톡톡: ${QUICK_TALK_LABELS[idx]}`);
+      } else if (cmd.startsWith('CM:MEET,')) {
+        const parts = cmd.slice(8).split(',');
+        const cnt = parseInt(parts[0], 10);
+        if (!Number.isNaN(cnt) && cnt > cfg.meetCount) {
+          cfg.meetCount = cnt;
+          localStorage.setItem('rp_meet_cnt', String(cnt));
+          updateMeetUI();
+        }
+        showToast(`우리 만났다! #${cfg.meetCount} 알림 도착`);
       } else if (cmd.startsWith('D:')) {
         receivedStrokeLog.push(cmd);
         if (receivedStrokeLog.length > 400) receivedStrokeLog.shift();
@@ -1556,8 +1990,9 @@
       }
     }
 
-    function getMyInboxTopic() { return `robopet_couple/${cfg.room}/to_${cfg.role}`; }
-    function getPartnerTopic() { return `robopet_couple/${cfg.room}/to_${cfg.role === 'A' ? 'B' : 'A'}`; }
+    function getMyInboxTopic()     { return `robopet_couple/${cfg.room}/to_${cfg.role}`; }
+    function getPartnerTopic()     { return `robopet_couple/${cfg.room}/to_${cfg.role === 'A' ? 'B' : 'A'}`; }
+    function getPartnerProxTopic() { return `robopet_couple/${cfg.room}/prox_${cfg.role === 'A' ? 'B' : 'A'}`; }
 
     function connectMqtt() {
       if (typeof mqtt === 'undefined') return;
@@ -1567,14 +2002,28 @@
         clean: true, reconnectPeriod: 3500
       });
       mqttClient.on('connect', () => {
-        mqttClient.subscribe(getMyInboxTopic(), { qos: 0 }, (err) => {
+        mqttClient.subscribe([getMyInboxTopic(), getPartnerProxTopic()], { qos: 0 }, (err) => {
           mqttConnected = !err;
           document.getElementById('mqttDot').className = mqttConnected ? 'w-1.5 h-1.5 rounded-full bg-emerald-400' : 'w-1.5 h-1.5 rounded-full bg-neutral-400';
           document.getElementById('mqttMiniLabel').textContent = mqttConnected ? `연결(${cfg.role})` : '커플방';
         });
       });
-      mqttClient.on('message', (_, payload) => {
-        handleIncomingCoupleCmd(payload.toString());
+      mqttClient.on('message', (topic, payload) => {
+        const msg = payload.toString();
+        if (topic === getPartnerProxTopic()) {
+          if (!cfg.autoMeet || curLat === null || curLng === null) return;
+          try {
+            const p = JSON.parse(msg);
+            if (typeof p.lat === 'number' && typeof p.lng === 'number' && (Date.now() - (p.ts || 0)) < 60000) {
+              const dist = calcBearingAndDist(curLat, curLng, p.lat, p.lng).dist;
+              if (dist <= 15 && (Date.now() - lastAutoMeetMs) > 1800000) {
+                triggerCoupleMeet(true);
+              }
+            }
+          } catch (_) {}
+          return;
+        }
+        handleIncomingCoupleCmd(msg);
       });
       mqttClient.on('close', () => {
         mqttConnected = false;
@@ -1603,6 +2052,10 @@
     let strokeBatch = [], batchTimer = null;
 
     cCtx.fillStyle = '#000'; cCtx.fillRect(0, 0, 240, 280);
+
+    function setPenRadius(v) {
+      penRadius = Math.max(1, Math.min(10, parseInt(v, 10) || 4));
+    }
 
     function getCanvasPt(e) {
       const r = cCanvas.getBoundingClientRect();
@@ -1680,7 +2133,7 @@
     }
 
     // =========================================================================
-    // 6. 나침반·대중교통 길찾기 · 버스 · 블루투스 자동화 · VIP 알림 · 날씨 · 백업
+    // 7. 나침반·대중교통 길찾기 · 버스 · 블루투스 자동화 · VIP 알림 · 날씨 · 백업
     // =========================================================================
     function startGpsOnce() {
       if (!navigator.geolocation) return;
@@ -1688,6 +2141,7 @@
         curLat = pos.coords.latitude; curLng = pos.coords.longitude;
         curLocLabel = `${curLat.toFixed(4)}, ${curLng.toFixed(4)}`;
         document.getElementById('navCurPosTxt').textContent = `현재 GPS: ${curLocLabel}`;
+        broadcastProximityPing();
         try {
           const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${curLat}&lon=${curLng}&accept-language=ko`);
           const j = await r.json();
@@ -1705,7 +2159,7 @@
       const brg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
       const R = 6371000;
       const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return { brg: Math.round(brg), dist: Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))) };
     }
 
@@ -1726,13 +2180,13 @@
     }
 
     function pushNavToKeyring(silent) {
-      const destName = (navDest?.name || document.getElementById('navDestInput').value.trim() || '목적지').replace(/[|,]/g, ' ');
+      const destName = ((navDest && navDest.name) || document.getElementById('navDestInput').value.trim() || '목적지').replace(/[|,]/g, ' ');
       const transit = (document.getElementById('navTransitInput').value.trim() || '도보 · 대중교통 안내').replace(/[|,]/g, ' ');
       let brg = 0, dist = 0, step = '화살표 방향으로 이동';
       if (navDest && curLat !== null && curLng !== null) {
         const r = calcBearingAndDist(curLat, curLng, navDest.lat, navDest.lng);
         brg = r.brg; dist = r.dist;
-        step = dist >= 1000 ? `직선 ${(dist/1000).toFixed(1)}km · 화살표 방향` : `남은 ${dist}m · 화살표 방향`;
+        step = dist >= 1000 ? `직선 ${(dist / 1000).toFixed(1)}km · 화살표 방향` : `남은 ${dist}m · 화살표 방향`;
       }
       sendBle(`V:${curHeading},${brg},${dist},${destName}|${step}|${transit}|${curLocLabel.replace(/[|,]/g, ' ')}`);
       if (!silent) launchKeyringApp(19, '나침반 · 대중교통 내비');
@@ -1810,7 +2264,8 @@
         const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,weather_code&hourly=precipitation_probability&timezone=Asia%2FSeoul&forecast_days=1`);
         const d = await res.json();
         const hr = new Date().getHours();
-        const rain = d.hourly?.precipitation_probability?.[hr] ?? 0;
+        const rain = (d.hourly && d.hourly.precipitation_probability && d.hourly.precipitation_probability[hr] != null)
+          ? d.hourly.precipitation_probability[hr] : 0;
         const temp = Number(d.current.temperature_2m).toFixed(1);
         const feels = Number(d.current.apparent_temperature).toFixed(1);
         const code = Number(d.current.weather_code || 0);
@@ -1822,7 +2277,8 @@
     function exportBackupCode() {
       const obj = {
         room: cfg.room, role: cfg.role, dday: cfg.dday, dlabel: cfg.dlabel,
-        goal: cfg.goal, todos: cfg.todos, owner: cfg.owner, vipKeywords: cfg.vipKeywords
+        goal: cfg.goal, todos: cfg.todos, owner: cfg.owner, vipKeywords: cfg.vipKeywords,
+        bootIdx: cfg.bootIdx, bootInit: cfg.bootInit, meetCount: cfg.meetCount
       };
       const ta = document.createElement('textarea');
       ta.value = JSON.stringify(obj);
@@ -1849,6 +2305,9 @@
         if (obj.todos != null) { cfg.todos = String(obj.todos); localStorage.setItem('rp_todos', cfg.todos); document.getElementById('todoListInput').value = cfg.todos; }
         if (obj.owner != null) { cfg.owner = String(obj.owner); localStorage.setItem('rp_owner', cfg.owner); document.getElementById('ownerContactInput').value = cfg.owner; }
         if (obj.vipKeywords != null) { cfg.vipKeywords = String(obj.vipKeywords); localStorage.setItem('rp_vip_kw', cfg.vipKeywords); document.getElementById('vipKeywordsInput').value = cfg.vipKeywords; }
+        if (typeof obj.bootIdx === 'number') { cfg.bootIdx = obj.bootIdx; localStorage.setItem('rp_boot_idx', String(cfg.bootIdx)); renderBootLogoSelection(); }
+        if (obj.bootInit) { cfg.bootInit = String(obj.bootInit); localStorage.setItem('rp_boot_init', cfg.bootInit); document.getElementById('bootInitialInput').value = cfg.bootInit; }
+        if (typeof obj.meetCount === 'number') { cfg.meetCount = obj.meetCount; localStorage.setItem('rp_meet_cnt', String(cfg.meetCount)); updateMeetUI(); }
         updateDdayPreview();
         connectMqtt();
         document.getElementById('backupRestoreBox').classList.add('hidden');
@@ -1899,9 +2358,13 @@
       document.getElementById('bus1Num').value = cfg.bus1Num;
       document.getElementById('bus1Min').value = cfg.bus1Min;
       document.getElementById('bus1Stops').value = cfg.bus1Stops;
+      document.getElementById('bootInitialInput').value = cfg.bootInit;
 
       updateDdayPreview();
-      updateAudioButtons();
+      updateHomeTogglesUI();
+      updateMeetUI();
+      renderBootLogoSelection();
+      renderSwipeCard();
       await openVaultDb();
       await loadVaultClips();
       connectMqtt();
