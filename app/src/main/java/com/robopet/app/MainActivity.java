@@ -121,12 +121,22 @@ public class MainActivity extends Activity implements SensorEventListener {
     private int lastSentBatPct = -1;
     private boolean lastSentCharging = false;
 
+    // WebView JS 콜백 주입 시 역슬래시·따옴표·개행으로 인한 문법 오류 방지
+    private static String jsEscape(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\")
+                .replace("'", "\\'")
+                .replace("\"", "\\\"")
+                .replace("\r", "")
+                .replace("\n", " ");
+    }
+
     public static void forwardNotificationToKeychain(String appName, String sender, String body) {
         MainActivity act = instance;
         if (act == null) return;
         String pkt = "N:" + appName + "|" + sender + "|" + body;
         act.enqueueBlePacket(pkt);
-        String safeJs = (appName + " · " + sender + ": " + body).replace("'", "\\'");
+        String safeJs = jsEscape(appName + " · " + sender + ": " + body);
         act.evalJs("if(window.onNativeVipNotif) window.onNativeVipNotif('" + safeJs + "');");
     }
 
@@ -166,10 +176,14 @@ public class MainActivity extends Activity implements SensorEventListener {
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
+        ws.setDatabaseEnabled(true);
         ws.setGeolocationEnabled(true);
         ws.setAllowFileAccess(true);
         ws.setAllowContentAccess(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        }
 
         webView.addJavascriptInterface(new NativeBridge(), "AndroidBridge");
         webView.setWebViewClient(new WebViewClient() {
@@ -358,9 +372,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     private void sendAutoModeToKeychain(int targetMode, String bannerLabel, String devName, String kind) {
         String cleanLabel = bannerLabel.replace(",", " ").trim();
         enqueueBlePacket("M:AUTO," + targetMode + "," + cleanLabel);
-        String safeName  = (devName == null || devName.isEmpty() ? "블루투스 기기" : devName).replace("'", "\\'");
-        String safeLabel = cleanLabel.replace("'", "\\'");
-        evalJs("if(window.onNativeBtAutoEvent) window.onNativeBtAutoEvent('" + safeName + "','" + kind + "'," + targetMode + ",'" + safeLabel + "');");
+        String safeName  = jsEscape(devName == null || devName.isEmpty() ? "블루투스 기기" : devName);
+        String safeLabel = jsEscape(cleanLabel);
+        evalJs("if(window.onNativeBtAutoEvent) window.onNativeBtAutoEvent('" + safeName + "','" + jsEscape(kind) + "'," + targetMode + ",'" + safeLabel + "');");
     }
 
     // ============================================================
@@ -600,7 +614,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                 }
                 String devName = gatt.getDevice() != null && gatt.getDevice().getName() != null
                         ? gatt.getDevice().getName() : "RoboPet Keychain";
-                evalJs("if(window.onNativeBleConnected) window.onNativeBleConnected('" + devName + "');");
+                evalJs("if(window.onNativeBleConnected) window.onNativeBleConnected('" + jsEscape(devName) + "');");
                 mainHandler.postDelayed(() -> pushBatteryState(true), 600);
             }
         }
@@ -610,7 +624,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             if (TX_CHAR_UUID.equals(characteristic.getUuid())) {
                 byte[] val = characteristic.getValue();
                 if (val != null) {
-                    String msg = new String(val, StandardCharsets.UTF_8).replace("'", "\\'").replace("\n", "");
+                    String msg = jsEscape(new String(val, StandardCharsets.UTF_8));
                     evalJs("if(window.onNativeBleData) window.onNativeBleData('" + msg + "');");
                 }
             }
@@ -854,4 +868,4 @@ public class MainActivity extends Activity implements SensorEventListener {
             try { wakeLock.release(); } catch (Exception ignored) {}
         }
     }
-}
+                                            }
